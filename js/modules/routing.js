@@ -135,6 +135,7 @@ define([
 
         uamLyr.queryFeatures(query)
             .then((results) => {
+                console.log(results);
                 for (let feature of results.features) {
                     let line = new Polyline({
                         paths: [feature.geometry.points],
