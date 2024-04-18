@@ -87,7 +87,6 @@ define([
                 "ARR_FAC": $("#route-arr")[0].value, // pull from route save modal
                 "COLOR": lineColor,
                 "FIX": points.map(point => point[3]).join(","), // comma delimited list of fixes including blanks
-                "PROGRAM": "Supernal"
             }
         });
 
@@ -114,7 +113,7 @@ define([
                 }
 
                 // Create the expression that has the oid's wrapped in quotes and joined by a comma
-                let expression = "Program = 'Supernal' AND OBJECTID IN (" + selectedArr.map(oid => `'${oid}'`).join(",") + ")";
+                let expression = "OBJECTID IN (" + selectedArr.map(oid => `'${oid}'`).join(",") + ")";
                 uamLyr.definitionExpression = expression;
 
                 // Delete the current list of existing routes
@@ -128,8 +127,8 @@ define([
 
     function populateExistingRoutes() {
         const query = {
-            where: "PROGRAM = 'Supernal'",
-            outFields: ["FID", "NAME"],
+            where: "1=1",
+            outFields: ["OBJECTID", "NAME"],
             hasZ: true,
             returnGeometry: true
         };
