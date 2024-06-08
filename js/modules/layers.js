@@ -425,7 +425,7 @@ define([
                             label: "Departure Facility"
                         },
                         {
-                            fieldName: "arriving_facility",
+                            fieldName: "arriving_fac",
                             label: "Arrival Facility"
                         },
                         {
