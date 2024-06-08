@@ -82,11 +82,11 @@ define([
         let multipointGraphic = new Graphic({
             geometry: multipoint,
             attributes: {
-                "NAME": $("#route-name")[0].value, // pull from route save modal
-                "DEP_FAC": $("#route-dep")[0].value, // pull from route save modal
-                "ARR_FAC": $("#route-arr")[0].value, // pull from route save modal
-                "COLOR": lineColor,
-                "FIX": points.map(point => point[3]).join(","), // comma delimited list of fixes including blanks
+                "route_name": $("#route-name")[0].value, // pull from route save modal
+                "departing_fac": $("#route-dep")[0].value, // pull from route save modal
+                "arriving_fac": $("#route-arr")[0].value, // pull from route save modal
+                "display_color": lineColor,
+                "nav_id": points.map(point => point[3]).join(","), // comma delimited list of fixes including blanks
             }
         });
 
