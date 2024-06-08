@@ -128,7 +128,7 @@ define([
     function populateExistingRoutes() {
         const query = {
             where: "1=1",
-            outFields: ["OBJECTID", "NAME"],
+            outFields: ["OBJECTID", "route_name"],
             hasZ: true,
             returnGeometry: true
         };
@@ -146,7 +146,7 @@ define([
                     let distance = geometryEngine.geodesicLength(line, "nautical-miles").toFixed(2);
 
                     $("#existing-routes").append(
-                        "<calcite-list-item value='" + feature.attributes.FID + "' label='" + feature.attributes.NAME + "' description='Distance: " + distance + " nautical miles'></calcite-list-item>"
+                        "<calcite-list-item value='" + feature.attributes.OBJECTID + "' label='" + feature.attributes.route_name + "' description='Distance: " + distance + " nautical miles'></calcite-list-item>"
                     );
                 }
                 $("#existing-routes")[0].loading = false;
