@@ -1,5 +1,6 @@
 require([
-    "js/modules/userAuthentication.js",
+    "esri/identity/OAuthInfo",
+    "esri/identity/IdentityManager",
     "js/modules/layers.js",
     "js/modules/mapConfiguration.js",
     "js/modules/elevationProfile.js",
@@ -27,13 +28,30 @@ require([
     "esri/rest/support/BufferParameters",
     "esri/rest/geometryService"
 ], (
-        userAuthentication, layersModule, mapConfiguration, elevationProfileModule, routing, Graphic, uniqueValues, ElevationLayer, Draw, LayerList, Sketch, SketchViewModel, Search,
+        OAuthInfo, esriId, layersModule, mapConfiguration, elevationProfileModule, routing, Graphic, uniqueValues, ElevationLayer, Draw, LayerList, Sketch, SketchViewModel, Search,
         BasemapGallery, Expand, Editor, webMercatorUtils, Compass, Multipoint, Polyline, Point,
         geometryEngine, reactiveUtils, geodesicUtils, Basemap, BufferParameters, geometryService
     ) => {
 
         // User Authentication Module
-        userAuthentication.authenticateUser();
+        //userAuthentication.authenticateUser();
+
+        const info = new OAuthInfo({
+            appId: "",
+            portalUrl: "https://cobecconsulting.maps.arcgis.com",
+            authNamespace: "portal_oauth_inline",
+            flowType: "auto", 
+            popup: false
+        });
+
+        let credential = esriId.getCredential(info.portalUrl + "/sharing");
+        esriId.registerOAuthInfos([info]);
+        esriId.checkSignInStatus(info.portalUrl + "/sharing")
+            .then(() => {
+                console.log("Sign in successful.");
+            }).catch(() => {
+                console.log("User not signed in.");
+            });
 
         // Layers Module
         const map = layersModule.map;
