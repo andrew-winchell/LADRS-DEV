@@ -44,7 +44,7 @@ require([
             popup: false
         });
 
-        let credential = esriId.getCredential(info.portalUrl + "/sharing");
+        esriId.getCredential(info.portalUrl + "/sharing");
         esriId.registerOAuthInfos([info]);
         esriId.checkSignInStatus(info.portalUrl + "/sharing")
             .then(() => {
