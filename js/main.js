@@ -663,8 +663,8 @@ require([
             editor,
             multipointVertices = [],
             userLineColor,
-            routePoints = [];
-            routeName
+            routePoints = [],
+            routeName;
 
         //#endregion
 
