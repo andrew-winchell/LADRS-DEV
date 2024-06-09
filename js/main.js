@@ -824,8 +824,8 @@ require([
                 $("#waypoint-table tbody tr").remove();
                 
                 let graphic = new Point({
-                    x: e.toolEventInfo.vertices[0].coordinates[0],
-                    y: e.toolEventInfo.vertices[0].coordinates[1],
+                    longitude: e.toolEventInfo.vertices[0].coordinates[0],
+                    latitude: e.toolEventInfo.vertices[0].coordinates[1],
                     spatialReference: mapView.spatialReference
                 });
 
@@ -861,7 +861,7 @@ require([
                                 if (results.features.length > 0) {
                                     apt_id = results.features[0].attributes.IDENT;
                                 }
-                                let point = [e.toolEventInfo.added[0][0], e.toolEventInfo.added[0][1], elevation.geometry.z, fix_id];
+                                let point = [e.toolEventInfo.added[0][0], e.toolEventInfo.added[0][1], elevation.geometry.z, apt_id];
 
                                 routePoints.push(point)
         
