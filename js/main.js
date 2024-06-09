@@ -855,7 +855,8 @@ require([
                         //     });
         
                         let testQuery = {
-                            where: "1=1"
+                            where: "1=1",
+                            outFields: ["*"]
                         }
                         airportsLyr.queryFeatures(testQuery)
                             .then((results) => {
