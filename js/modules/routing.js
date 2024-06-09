@@ -73,33 +73,69 @@ define([
 
     function saveNewRoute(points, lineColor) {
         console.log(points);
-        // Create a new multipoint geometry using the X/Y/Z from the points array
-        let multipoint = new Multipoint({
-            points: points.map(point => point.slice(0,3)),
-            spatialReference: mapView.spatialReference
-        });
 
-        // Create a multipoint graphic using the geometry and set the attributes of the graphic
-        let multipointGraphic = new Graphic({
-            geometry: multipoint,
-            attributes: {
-                "route_name": $("#route-name")[0].value, // pull from route save modal
-                "departing_fac": $("#route-dep")[0].value, // pull from route save modal
-                "arriving_fac": $("#route-arr")[0].value, // pull from route save modal
-                "display_color": lineColor,
-                "nav_id": points.map(point => point[3]).join(","), // comma delimited list of fixes including blanks
-            }
-        });
+        let addPoints = [];
+        let point_seq = 10;
+        let route_name = $("#route-name")[0].value
+
+        for (let p of points) {
+            let point = new Point({
+                x: p[0],
+                y: p[1],
+                z: p[2],
+                spatialReference: mapView.spatialReference
+            });
+
+            let pointGraphic = new Graphic({
+                geometry: point,
+                attributes: {
+                    "route_name": route_name,
+                    "departing_fac": $("#route-dep")[0].value,
+                    "arriving_fac": $("#route-arr")[0].value,
+                    "display_color": lineColor,
+                    "latitude": point.y,
+                    "longitude": point.x,
+                    "altitude": point.z,
+                    "nav_id": p[3],
+                    "distance": 0,
+                    "point_seq": point_seq,
+                    "unique_id": route_name + "_" + point_seq
+                }
+            });
+
+            addPoints.push(pointGraphic);
+
+            point_seq += 10;
+        }
+
+        // // Create a new multipoint geometry using the X/Y/Z from the points array
+        // let multipoint = new Multipoint({
+        //     points: points.map(point => point.slice(0,3)),
+        //     spatialReference: mapView.spatialReference
+        // });
+
+        // // Create a multipoint graphic using the geometry and set the attributes of the graphic
+        // let multipointGraphic = new Graphic({
+        //     geometry: multipoint,
+        //     attributes: {
+        //         "route_name": $("#route-name")[0].value, // pull from route save modal
+        //         "departing_fac": $("#route-dep")[0].value, // pull from route save modal
+        //         "arriving_fac": $("#route-arr")[0].value, // pull from route save modal
+        //         "display_color": lineColor,
+        //         "nav_id": points.map(point => point[3]).join(","), // comma delimited list of fixes including blanks
+        //     }
+        // });
 
         // Assign the graphic as an add feature
         const edits = {
-            addFeatures: [multipointGraphic]
+            addFeatures: addPoints
         };
 
         console.log(uamLyr);
         // Send the edits to the server and then update the view
         uamLyr.applyEdits(edits)
             .then((results) => {
+                console.log(results)
                 let oid = results.addFeatureResults[0].objectId;
 
                 // Add a unique value info for the new feature
