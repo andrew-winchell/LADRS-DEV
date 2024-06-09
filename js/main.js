@@ -687,10 +687,10 @@ require([
                 selectedArr.push(i.value);
             }
 
-            let wrappedInQuotes = selectedArr.map((oid) => `'${oid}'`);
+            let wrappedInQuotes = selectedArr.map((routeName) => `'${routeName}'`);
             let itemString = wrappedInQuotes.join(",");
 
-            //existingRoutesLyr.definitionExpression = "Program = 'Supernal' AND OBJECTID IN (" + itemString + ")";
+            existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
         });
 
         function updateRouteRenderer (objectId, routeSelected) {
