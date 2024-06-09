@@ -63,7 +63,7 @@ require([
         const classAirspaceLyr = layersModule.layers.classAirspaceLyr;
         const obstaclesLyr = layersModule.layers.obstaclesLyr;
         const vertiportsLyr = layersModule.layers.vertiportsLyr;
-        //const uamLyr = layersModule.layers.uamLyr;
+        const uamLyr = layersModule.layers.uamLyr;
 
         const lineGraphicsLyr = layersModule.graphicsLayers.lineGraphicsLyr;
         const pointGraphicsLyr = layersModule.graphicsLayers.pointGraphicsLyr;
@@ -1161,9 +1161,9 @@ require([
         //#region Select Existing Route
 
         mapView.on("click", (e) => {
-            //const opts = {
-            //   include: uamLyr
-            //};
+            const opts = {
+               include: uamLyr
+            };
 
             mapView.hitTest(e, opts)
                 .then((r) => {
@@ -1175,9 +1175,9 @@ require([
         });
 
         sceneView.on("click", (e) => {
-            //const opts = {
-            //    include: uamLyr
-            //};
+            const opts = {
+                include: uamLyr
+            };
 
             sceneView.hitTest(e, opts)
                 .then((r) => {

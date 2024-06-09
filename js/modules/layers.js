@@ -444,10 +444,10 @@ define([
         definitionExpression: "1=0"
     });
 
-    /*const uamLyr = new FeatureLayer({
+    const uamLyr = new FeatureLayer({
         url: "https://services3.arcgis.com/rKjecbIat1XHvd9J/arcgis/rest/services/UAM/FeatureServer",
         title: "UAM Routes"
-    });*/
+    });
 
     const lineGraphicsLyr = new GraphicsLayer({
         title: "Proposed Path",
@@ -476,7 +476,7 @@ define([
             vertiportsLyr,
             existingRoutesLyr,
             routeBuffer,
-            //uamLyr
+            uamLyr
         ]
     });
 
@@ -490,7 +490,7 @@ define([
             obstaclesLyr: obstaclesLyr,
             vertiportsLyr: vertiportsLyr,
             existingRoutesLyr: existingRoutesLyr,
-            //uamLyr: uamLyr
+            uamLyr: uamLyr
         },
         graphicsLayers: {
             lineGraphicsLyr: lineGraphicsLyr,
