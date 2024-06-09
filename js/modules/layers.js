@@ -1,8 +1,11 @@
 define([
     "esri/layers/FeatureLayer",
     "esri/layers/GraphicsLayer",
-    "esri/Map"
-], (FeatureLayer, GraphicsLayer, Map) => {
+    "esri/Map",
+    "js/modules/userAuthentication.js",
+], (FeatureLayer, GraphicsLayer, Map, userAuthentication) => {
+
+    userAuthentication.authenticateUser();
 
     const airportsLyr = new FeatureLayer({
         url: "https://services6.arcgis.com/ssFJjBXIUyZDrSYZ/arcgis/rest/services/US_Airport/FeatureServer/0",
