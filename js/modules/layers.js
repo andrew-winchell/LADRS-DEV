@@ -398,7 +398,7 @@ define([
     });
 
     const existingRoutesLyr = new FeatureLayer({
-        url: "https://services3.arcgis.com/rKjecbIat1XHvd9J/arcgis/rest/services/UAM_Routes/FeatureServer/0",
+        url: "https://services3.arcgis.com/rKjecbIat1XHvd9J/arcgis/rest/services/UAM/FeatureServer/0",
         title: "Existing Routes",
         renderer: {
             type: "unique-value",
@@ -429,7 +429,7 @@ define([
                             label: "Arrival Facility"
                         },
                         {
-                            fieldName: "route_distance",
+                            fieldName: "distance",
                             label: "Distance"
                         }
                     ]
@@ -447,7 +447,7 @@ define([
     });
 
     const uamLyr = new FeatureLayer({
-        url: "https://services3.arcgis.com/rKjecbIat1XHvd9J/arcgis/rest/services/UAM_Routes/FeatureServer",
+        url: "https://services3.arcgis.com/rKjecbIat1XHvd9J/arcgis/rest/services/UAM/FeatureServer",
         title: "UAM Routes"
     });
 
