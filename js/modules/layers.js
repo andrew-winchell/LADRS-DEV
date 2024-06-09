@@ -476,7 +476,7 @@ define([
             vertiportsLyr,
             existingRoutesLyr,
             routeBuffer,
-            uamLyr
+            //uamLyr
         ]
     });
 
