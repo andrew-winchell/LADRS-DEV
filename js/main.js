@@ -689,7 +689,7 @@ require([
 
             let wrappedInQuotes = selectedArr.map((routeName) => `'${routeName}'`);
             let itemString = wrappedInQuotes.join(",");
-
+            console.log(itemString)
             existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
         });
 
