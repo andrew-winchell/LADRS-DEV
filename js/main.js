@@ -824,8 +824,8 @@ require([
                 $("#waypoint-table tbody tr").remove();
                 
                 let graphic = new Point({
-                    longitude: e.toolEventInfo.vertices[0].coordinates[0],
-                    latitude: e.toolEventInfo.vertices[0].coordinates[1],
+                    x: e.toolEventInfo.vertices[0].coordinates[0],
+                    y: e.toolEventInfo.vertices[0].coordinates[1],
                     spatialReference: mapView.spatialReference
                 });
 
@@ -854,7 +854,10 @@ require([
                         //         routing.drawPrelimPath(routePoints.map(points => points.slice(0,3)), userLineColor, elevationProfile);
                         //     });
         
-                        airportsLyr.queryFeatures(query)
+                        let testQuery = {
+                            where: "1=1"
+                        }
+                        airportsLyr.queryFeatures(testQuery)
                             .then((results) => {
                                 console.log(results)
                                 let apt_id = "";
