@@ -694,10 +694,11 @@ require([
         function updateRouteRenderer (objectId, routeSelected) {
             let routeColor, geom, routeBufferName;
 
+            console.log(routeSelected);
             // Query routes for matching OID
             existingRoutesLyr.queryFeatures(
                 {
-                    where: "OBJECTID = " + objectId,
+                    where: "route_name = " + objectId,
                     outFields: ["*"],
                     returnGeometry: true
                 }
