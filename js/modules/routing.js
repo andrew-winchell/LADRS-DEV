@@ -75,8 +75,21 @@ define([
         console.log(points);
 
         let addPoints = [];
+        let path = [];
         let point_seq = 10;
         let route_name = $("#route-name")[0].value
+
+        for (let p of points) {
+            path.push([p[0], p[1], p[2]]);
+        }
+
+        let polyline = new Polyline({
+            paths: [path],
+            hasZ: true,
+            spatialReference: mapView.spatialReference
+        });
+
+        let distance = geometryEngine.geodesicLength(polyline, "nautical-miles").toFixed(2);
 
         for (let p of points) {
             let point = new Point({
@@ -84,7 +97,7 @@ define([
                 y: p[1],
                 z: p[2],
                 spatialReference: mapView.spatialReference
-            });
+            });          
 
             let pointGraphic = new Graphic({
                 geometry: point,
@@ -97,7 +110,7 @@ define([
                     "longitude": point.x,
                     "altitude": point.z,
                     "nav_id": p[3],
-                    "distance": 0,
+                    "distance": distance,
                     "point_seq": point_seq,
                     "unique_id": route_name + "_" + point_seq
                 }
