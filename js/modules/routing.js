@@ -186,6 +186,14 @@ define([
                 $("#waypoint-list").css("display", "none");
                 $("#save")[0].disabled = true;
                 $("#route-toolbar").css("display", "none");
+
+                multipointVertices = [];
+
+                pointGraphicsLyr.removeAll();
+
+                pointSketchViewModel.cancel();
+
+                routeBuffer.removeAll();
             });
     }
 
