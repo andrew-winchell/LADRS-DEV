@@ -147,9 +147,9 @@ define([
         console.log(uamLyr);
         // Send the edits to the server and then update the view
         uamLyr.applyEdits(edits)
-            .then((results) => {
-                console.log(results)
-                let oid = results.addFeatureResults[0].objectId;
+            .then((r) => {
+                console.log(r)
+                let oid = r.addFeatureResults[0].objectId;
 
                 // Add a unique value info for the new feature
                 //updateRenderer(oid, true);
@@ -172,6 +172,20 @@ define([
                 setTimeout(() => {
                     populateExistingRoutes();
                 }, 1000);
+
+                mapView.graphics.removeAll();
+
+                $("#route-name")[0].value = "";
+                $("#route-arr")[0].value = "";
+                $("#route-dep")[0].value = "";
+                
+                // Close modal
+                // Reset vertices, sketch, table
+                $("#route-save-modal")[0].open = false;
+                $("#waypoint-table tbody tr").remove();
+                $("#waypoint-list").css("display", "none");
+                $("#save")[0].disabled = true;
+                $("#route-toolbar").css("display", "none");
             });
     }
 
