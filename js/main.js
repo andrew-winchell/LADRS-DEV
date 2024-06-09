@@ -839,50 +839,40 @@ require([
                             outFields: ["*"],
                             returnGeometry: false
                         };
-        
-                        // fixesLyr.queryFeatures(query)
-                        //     .then((results) => {
-                        //         let fix_id = "";
-                        //         if (results.features.length > 0) {
-                        //             fix_id = results.features[0].attributes.FIX_ID;
-                        //         }
-                        //         let point = [e.toolEventInfo.added[0][0], e.toolEventInfo.added[0][1], elevation.geometry.z, fix_id];
 
-                        //         routePoints.push(point)
-        
-                        //         routing.nextTableRow(point);
-                        //         routing.drawPrelimPath(routePoints.map(points => points.slice(0,3)), userLineColor, elevationProfile);
-                        //     });
-                        
-                        airportsLyr.queryFeatures(query)
+                        let promises = [
+                            fixesLyr.queryFeatures(query),
+                            navaidsLyr.queryFeatures(query),
+                            airportsLyr.queryFeatures(query)
+                        ];
+
+                        Promise.all(promises)
                             .then((results) => {
-                                console.log(results)
-                                let apt_id = "";
-                                if (results.features.length > 0) {
-                                    apt_id = results.features[0].attributes.IDENT;
+                                let fixResults = results[0];
+                                let navResults = results[1];
+                                let aptResults = results[2];
+
+                                let vert_id = "";
+
+                                if (fixResults.features.length > 0) {
+                                    vert_id = fixResults.features[0].attributes.FIX_ID;
+                                } else if (navResults.features.length > 0) {
+                                    vert_id = fixResults.features[0].attributes.IDENT;
+                                } else if (aptResults.features.length > 0) {
+                                    vert_id = fixResults.features[0].attributes.IDENT;
                                 }
-                                let point = [e.toolEventInfo.added[0][0], e.toolEventInfo.added[0][1], elevation.geometry.z, apt_id];
 
-                                routePoints.push(point)
-        
-                                routing.nextTableRow(point);
-                                routing.drawPrelimPath(routePoints.map(points => points.slice(0,3)), userLineColor, elevationProfile);
+                                let point = [e.toolEventInfo.added[0][0], e.toolEventInfo.added[0][1], elevation.geometry.z, vert_id];
+
+                                routePoints.push(point);
+
+                                routing(nextTableRow);
+                                routing.drawPrelimPath(routePoints,map(points => points.slice(0,3)), userLineColor, elevationProfile);
+                            }).catch((error)  => {
+                                console.error("Error querying layers:", error);
                             });
-        
-                        // navaidsLyr.queryFeatures(query)
-                        //     .then((results) => {
-                        //         console.log(results)
-                        //         let nav_id = "";
-                        //         if (results.features.length > 0) {
-                        //             nav_id = results.features[0].attributes.IDENT;
-                        //         }
-                        //         let point = [e.toolEventInfo.added[0][0], e.toolEventInfo.added[0][1], elevation.geometry.z, nav_id];
-
-                        //         routePoints.push(point)
-        
-                        //         routing.nextTableRow(point);
-                        //         routing.drawPrelimPath(routePoints.map(points => points.slice(0,3)), userLineColor, elevationProfile);
-                        //     });
+                    }).catch((error) => {
+                        console.error("Error querying elevation:", error);
                     });
 
                 $("#waypoint-list").css("display", "block");
