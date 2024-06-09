@@ -859,7 +859,8 @@ require([
                             spatialRelationship: "intersects",
                             outFields: ["*"]
                         }
-                        
+
+                        console.log(graphic)
                         airportsLyr.queryFeatures(testQuery)
                             .then((results) => {
                                 console.log(results)
