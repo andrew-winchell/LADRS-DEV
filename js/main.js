@@ -857,9 +857,9 @@ require([
                                 if (fixResults.features.length > 0) {
                                     vert_id = fixResults.features[0].attributes.FIX_ID;
                                 } else if (navResults.features.length > 0) {
-                                    vert_id = fixResults.features[0].attributes.IDENT;
+                                    vert_id = navResults.features[0].attributes.IDENT;
                                 } else if (aptResults.features.length > 0) {
-                                    vert_id = fixResults.features[0].attributes.IDENT;
+                                    vert_id = aptResults.features[0].attributes.IDENT;
                                 }
 
                                 let point = [e.toolEventInfo.added[0][0], e.toolEventInfo.added[0][1], elevation.geometry.z, vert_id];
