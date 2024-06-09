@@ -401,14 +401,12 @@ define([
         url: "https://services3.arcgis.com/rKjecbIat1XHvd9J/arcgis/rest/services/UAM/FeatureServer/0",
         title: "Existing Routes",
         renderer: {
-            type: "unique-value",
-            field: "OBJECTID",
-            defaultSymbol: {
-                type: "simple-line",
+            type: "simple",
+            symbol: {
+                type: "simple-marker",
                 color: "gray",
-                width: 2
-            },
-            uniqueValueInfos: []
+                size: 6
+            }
         },
         popupTemplate: {
             title: "{route_name}",
