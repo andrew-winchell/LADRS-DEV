@@ -675,6 +675,7 @@ require([
         //#region Select Routes for Visibility
 
         $("#existing-routes").on("calciteListItemSelect", (e) => {
+            console.log(e.target)
             oid = parseInt(e.target.value);
             let routeSelected = e.target.selected;
             let selectedArr = [];
@@ -694,7 +695,6 @@ require([
         function updateRouteRenderer (objectId, routeSelected) {
             let routeColor, geom, routeBufferName;
 
-            console.log(routeSelected);
             // Query routes for matching OID
             existingRoutesLyr.queryFeatures(
                 {
