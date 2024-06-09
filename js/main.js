@@ -664,6 +664,7 @@ require([
             multipointVertices = [],
             userLineColor,
             routePoints = [];
+            routeName
 
         //#endregion
 
@@ -675,7 +676,7 @@ require([
         //#region Select Routes for Visibility
 
         $("#existing-routes").on("calciteListItemSelect", (e) => {
-            console.log(e.target)
+            routeName = e.target.label;
             oid = parseInt(e.target.value);
             let routeSelected = e.target.selected;
             let selectedArr = [];
@@ -689,7 +690,7 @@ require([
             let wrappedInQuotes = selectedArr.map((oid) => `'${oid}'`);
             let itemString = wrappedInQuotes.join(",");
 
-            existingRoutesLyr.definitionExpression = "Program = 'Supernal' AND OBJECTID IN (" + itemString + ")";
+            //existingRoutesLyr.definitionExpression = "Program = 'Supernal' AND OBJECTID IN (" + itemString + ")";
         });
 
         function updateRouteRenderer (objectId, routeSelected) {
@@ -698,11 +699,12 @@ require([
             // Query routes for matching OID
             existingRoutesLyr.queryFeatures(
                 {
-                    where: "route_name = " + objectId,
+                    where: "route_name = " + routeName,
                     outFields: ["*"],
                     returnGeometry: true
                 }
             ).then((r) => {
+                console.log(r);
                 // Set variables from the queried feature
                 routeColor = r.features[0].attributes.display_color;
                 geom = r.features[0].geometry;
