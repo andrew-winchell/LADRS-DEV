@@ -684,13 +684,12 @@ require([
             //updateRouteRenderer(oid, routeSelected);
 
             for (let i of e.currentTarget.selectedItems) {
-                console.log(i)
-                selectedArr.push(i.value);
+                selectedArr.push(i.label);
             }
 
             let wrappedInQuotes = selectedArr.map((routeName) => `'${routeName}'`);
             let itemString = wrappedInQuotes.join(",");
-            console.log(itemString)
+            
             existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
         });
 
