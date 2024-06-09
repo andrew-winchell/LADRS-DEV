@@ -72,6 +72,7 @@ define([
     }
 
     function saveNewRoute(points, lineColor) {
+        console.log(points);
         // Create a new multipoint geometry using the X/Y/Z from the points array
         let multipoint = new Multipoint({
             points: points.map(point => point.slice(0,3)),
