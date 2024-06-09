@@ -51,7 +51,7 @@ require([
         //         console.log("Sign in successful.");
         //     }).catch(() => {
         //         console.log("User not signed in.");
-            });
+        //    });
 
         // Layers Module
         const map = layersModule.map;
