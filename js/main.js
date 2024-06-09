@@ -833,7 +833,7 @@ require([
                     .then((elevation) => {
                         let query = {
                             geometry: graphic,
-                            distance: 1,
+                            distance: 100,
                             units: "feet",
                             spatialRelationship: "intersects",
                             outFields: ["*"],
@@ -853,15 +853,8 @@ require([
                         //         routing.nextTableRow(point);
                         //         routing.drawPrelimPath(routePoints.map(points => points.slice(0,3)), userLineColor, elevationProfile);
                         //     });
-        
-                        let testQuery = {
-                            geometry: graphic,
-                            spatialRelationship: "intersects",
-                            outFields: ["*"]
-                        }
-
-                        console.log(graphic)
-                        airportsLyr.queryFeatures(testQuery)
+                        
+                        airportsLyr.queryFeatures(query)
                             .then((results) => {
                                 console.log(results)
                                 let apt_id = "";
