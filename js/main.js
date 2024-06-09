@@ -684,6 +684,7 @@ require([
             //updateRouteRenderer(oid, routeSelected);
 
             for (let i of e.currentTarget.selectedItems) {
+                console.log(i)
                 selectedArr.push(i.value);
             }
 
