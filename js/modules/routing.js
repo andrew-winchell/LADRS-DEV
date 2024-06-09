@@ -136,18 +136,16 @@ define([
         uamLyr.queryFeatures(query)
             .then((results) => {
                 console.log(results);
+                const uniqueRoutes = new Set();
                 for (let feature of results.features) {
-                    let line = new Polyline({
-                        paths: [feature.geometry.points],
-                        hasZ: true,
-                        spatialReference: mapView.spatialReference
-                    });
+                    const routeName = feature.attributes.route_name;
+                    if(!uniqueRoutes.has(routeName)) {
+                        uniqueRoutes.add(routeName);
 
-                    let distance = geometryEngine.geodesicLength(line, "nautical-miles").toFixed(2);
-
-                    $("#existing-routes").append(
-                        "<calcite-list-item value='" + feature.attributes.OBJECTID + "' label='" + feature.attributes.route_name + "' description='Distance: " + distance + " nautical miles'></calcite-list-item>"
-                    );
+                        $("#existing-routes").append(
+                            "<calcite-list-item value='" + feature.attributes.OBJECTID + "' label='" + feature.attributes.route_name + "' description='Distance: " + feature.attributes.distance + " nautical miles'></calcite-list-item>"
+                        );
+                    }
                 }
                 $("#existing-routes")[0].loading = false;
             });
