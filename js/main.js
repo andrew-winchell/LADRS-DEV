@@ -855,9 +855,11 @@ require([
                         //     });
         
                         let testQuery = {
-                            where: "1=1",
+                            geometry: graphic,
+                            spatialRelationship: "intersects",
                             outFields: ["*"]
                         }
+                        
                         airportsLyr.queryFeatures(testQuery)
                             .then((results) => {
                                 console.log(results)
