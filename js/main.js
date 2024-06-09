@@ -699,7 +699,7 @@ require([
             // Query routes for matching OID
             existingRoutesLyr.queryFeatures(
                 {
-                    where: "route_name = " + routeName,
+                    where: "route_name = '" + routeName + "'",
                     outFields: ["*"],
                     returnGeometry: true
                 }
