@@ -853,6 +853,20 @@ require([
                                 routing.nextTableRow(point);
                                 routing.drawPrelimPath(routePoints.map(points => points.slice(0,3)), userLineColor, elevationProfile);
                             });
+        
+                        navaidsLyr.queryFeatures(query)
+                            .then((results) => {
+                                let nav_id = "";
+                                if (results.features.length > 0) {
+                                    nav_id = results.features[0].attributes.IDENT;
+                                }
+                                let point = [e.toolEventInfo.added[0][0], e.toolEventInfo.added[0][1], elevation.geometry.z, nav_id];
+
+                                routePoints.push(point)
+        
+                                routing.nextTableRow(point);
+                                routing.drawPrelimPath(routePoints.map(points => points.slice(0,3)), userLineColor, elevationProfile);
+                            });
                     });
 
                 $("#waypoint-list").css("display", "block");
