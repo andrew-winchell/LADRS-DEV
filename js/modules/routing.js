@@ -1,12 +1,15 @@
 define([
     "js/modules/mapConfiguration.js",
+    "js/modules/userAuthentication",
     "js/modules/layers.js",
     "esri/geometry/Point",
     "esri/geometry/Polyline",
     "esri/geometry/Multipoint",
     "esri/Graphic",
     "esri/geometry/geometryEngine"
-], (mapConfiguration, layerConfiguration, Point, Polyline, Multipoint, Graphic, geometryEngine) => {
+], (mapConfiguration, userAuthentication, layerConfiguration, Point, Polyline, Multipoint, Graphic, geometryEngine) => {
+
+    userAuthentication.authenticateUser();
 
     // Pull variables from other modules as needed
     const mapView = mapConfiguration.mapView;

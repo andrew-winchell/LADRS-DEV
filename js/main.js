@@ -36,21 +36,21 @@ require([
         // User Authentication Module
         //userAuthentication.authenticateUser();
 
-        const info = new OAuthInfo({
-            appId: "ewP4KhzNqP19llp8",
-            portalUrl: "https://cobecconsulting.maps.arcgis.com",
-            authNamespace: "portal_oauth_inline",
-            flowType: "auto", 
-            popup: false
-        });
+        // const info = new OAuthInfo({
+        //     appId: "ewP4KhzNqP19llp8",
+        //     portalUrl: "https://cobecconsulting.maps.arcgis.com",
+        //     authNamespace: "portal_oauth_inline",
+        //     flowType: "auto", 
+        //     popup: false
+        // });
 
-        esriId.getCredential(info.portalUrl + "/sharing");
-        esriId.registerOAuthInfos([info]);
-        esriId.checkSignInStatus(info.portalUrl + "/sharing")
-            .then(() => {
-                console.log("Sign in successful.");
-            }).catch(() => {
-                console.log("User not signed in.");
+        // esriId.getCredential(info.portalUrl + "/sharing");
+        // esriId.registerOAuthInfos([info]);
+        // esriId.checkSignInStatus(info.portalUrl + "/sharing")
+        //     .then(() => {
+        //         console.log("Sign in successful.");
+        //     }).catch(() => {
+        //         console.log("User not signed in.");
             });
 
         // Layers Module
