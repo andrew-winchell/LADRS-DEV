@@ -435,6 +435,9 @@ define([
                 type: "double"
             },
         ],
+        objectIdField: "OBJECTID", 
+        geometryType: "polyline",
+        spatialReference: { wkid: 4326 },
         renderer: {
             type: "simple",
             symbol: {
