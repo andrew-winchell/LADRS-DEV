@@ -693,11 +693,31 @@ require([
             let query = {
                 where: `route_name = '${routeName}'`,
                 returnZ: true,
-                returnGeometry: true
-            }
+                returnGeometry: true,
+                outFields: ["*"]
+            };
+
             uamLyr.queryFeatures(query)
                 .then((results) => {
                     console.log(results);
+                    let route_name = results.features[0].attributes.route_name;
+                    let paths = [];
+
+                    let route = new Polyline({
+                        hasZ: true,
+                        paths: paths,
+                        spatialReference: mapView.spatialReference
+                    });
+
+                    let routeGraphic = new Graphic({
+                        geometry: route,
+                        attributes: {
+                            OBJECTID: objectIdCounter++,
+                            route_name: route_name
+                        }
+                    });
+
+                    existingRoutesLyr.source.add(routeGraphic);
                 })
             
             //existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
