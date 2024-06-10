@@ -1334,6 +1334,7 @@ require([
             $("#waypoint-table tbody tr").remove();
             let navIds = navReference.split(",");
 
+            console.log(vertices);
             for (let i=0; i<vertices.length; i++) {
                 let v = vertices[i];
                 let n = navIds[i];
