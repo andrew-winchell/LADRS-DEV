@@ -1338,7 +1338,7 @@ require([
         function selectedFeatureProfile (vertices) {
             let polyline = new Polyline({
                 hasZ: true,
-                spatialReference: mapView.spatialReference,
+                spatialReference: {wkid: 4326},
                 paths: vertices
             });
 
