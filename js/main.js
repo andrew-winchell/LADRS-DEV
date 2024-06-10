@@ -691,6 +691,20 @@ require([
             let wrappedInQuotes = selectedArr.map((routeName) => `'${routeName}'`);
             let itemString = wrappedInQuotes.join(",");
 
+            let checkQuery = {
+                where: `route_name = '${routeName}'`
+            }
+            existingRoutesLyr.queryFeatures(checkQuery)
+                .then((checkResults) => {
+                    if (checkResults.features.length > 0) {
+                        createSelectedRoute(routeName);
+                    }
+                });
+            
+            existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
+        });
+
+        function createSelectedRoute(routeName) {
             let query = {
                 where: `route_name = '${routeName}'`,
                 returnZ: true,
@@ -701,7 +715,6 @@ require([
 
             uamLyr.queryFeatures(query)
                 .then((results) => {
-                    console.log(results);
                     let paths = [];
                     let route_name = results.features[0].attributes.route_name;
                     for (let feature of results.features) {
@@ -713,7 +726,6 @@ require([
                         paths: paths,
                         spatialReference: mapView.spatialReference
                     });
-                    console.log(route)
 
                     let routeGraphic = new Graphic({
                         geometry: route,
@@ -722,15 +734,13 @@ require([
                             route_name: route_name
                         }
                     });
-                    console.log(routeGraphic)
 
                     existingRoutesLyr.applyEdits({
                         addFeatures: [routeGraphic]
                     });
-                })
-            
-            //existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
-        });
+                });
+
+        }
 
         function updateRouteRenderer (objectId, routeSelected) {
             let routeColor, geom, routeBufferName;
