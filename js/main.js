@@ -690,7 +690,15 @@ require([
             let wrappedInQuotes = selectedArr.map((routeName) => `'${routeName}'`);
             let itemString = wrappedInQuotes.join(",");
 
-            //console.log()
+            let query = {
+                where: `route_name = '${routeName}'`,
+                hasZ: true,
+                returnGeometry: true
+            }
+            uamLyr.queryFeatures(query)
+                .then((results) => {
+                    console.log(results);
+                })
             
             //existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
         });
