@@ -694,7 +694,8 @@ require([
                 where: `route_name = '${routeName}'`,
                 returnZ: true,
                 returnGeometry: true,
-                outFields: ["*"]
+                outFields: ["*"],
+                orderByFields: ["point_seq ASC"]
             };
 
             uamLyr.queryFeatures(query)
