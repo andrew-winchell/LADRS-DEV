@@ -704,7 +704,7 @@ require([
                     console.log(results);
                     let paths = [];
                     let route_name = results.features[0].attributes.route_name;
-                    for (let feature in results.features) {
+                    for (let feature of results.features) {
                         console.log(feature);
                         paths.push(feature.geometry.latitude, feature.geometry.longitude, feature.geometry.z);
                     }
