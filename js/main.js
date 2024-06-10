@@ -692,7 +692,7 @@ require([
 
             let query = {
                 where: `route_name = '${routeName}'`,
-                hasZ: true,
+                returnZ: true,
                 returnGeometry: true
             }
             uamLyr.queryFeatures(query)
