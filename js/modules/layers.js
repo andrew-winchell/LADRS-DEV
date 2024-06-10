@@ -412,7 +412,7 @@ define([
             {
                 name: "OBJECTID",
                 alias: "ObjectID",
-                type: "string"
+                type: "oid"
             },
             {
                 name: "route_name",
