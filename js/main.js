@@ -740,7 +740,7 @@ require([
                         attributes: {
                             OBJECTID: objectIdCounter++,
                             route_name: route_name,
-                            navIds: navIds
+                            navReference: navIds
                         }
                     });
 
