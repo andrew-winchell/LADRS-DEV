@@ -1270,6 +1270,7 @@ require([
 
             existingRoutesLyr.queryFeatures(query)
                 .then((r) => {
+                    console.log(r)
                     selectedFeature = r.features[0];
 
                     if (dimensions == "2d") {
