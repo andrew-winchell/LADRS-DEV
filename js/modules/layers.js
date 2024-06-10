@@ -512,7 +512,6 @@ define([
             classAirspaceLyr,
             vertiportsLyr,
             routeBuffer,
-            uamLyr,
             existingRoutesLyr
         ]
     });
