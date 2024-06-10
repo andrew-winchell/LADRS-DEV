@@ -417,6 +417,7 @@ define([
     const existingRoutesLyr = new GeoJSONLayer({
         url: uamGeoJSONURL,
         title: "Existing Routes",
+        editingEnabled: true,
         fields: [
             {
                 name: "OBJECTID",
