@@ -1,9 +1,10 @@
 define([
+    "esri/rest/support/FeatureSet",
     "esri/layers/FeatureLayer",
     "esri/layers/GraphicsLayer",
     "esri/Map",
     "js/modules/userAuthentication.js",
-], (FeatureLayer, GraphicsLayer, Map, userAuthentication) => {
+], (FeatureSet, FeatureLayer, GraphicsLayer, Map, userAuthentication) => {
 
     userAuthentication.authenticateUser();
 
@@ -400,15 +401,40 @@ define([
         definitionExpression: "Program = 'Archer'"
     });
 
+    const routesFeatureSet = new FeatureSet({
+        features: []
+    });
+
     const existingRoutesLyr = new FeatureLayer({
-        url: "https://services3.arcgis.com/rKjecbIat1XHvd9J/arcgis/rest/services/UAM/FeatureServer/0",
+        source: routesFeatureSet.features,
         title: "Existing Routes",
+        fields: [
+            {
+                name: "route_name",
+                alias: "Route Name",
+                type: "string"
+            },
+            {
+                name: "departing_fac",
+                alias: "Departure Facility",
+                type: "string"
+            },
+            {
+                name: "arriving_fac",
+                alias: "Arrival Facility",
+                type: "string"
+            },
+            {
+                name: "distance",
+                alias: "Distance",
+                type: "double"
+            },
+        ],
         renderer: {
             type: "simple",
             symbol: {
-                type: "simple-marker",
-                color: "gray",
-                size: 6
+                type: "simple-line",
+                color: "gray"
             }
         },
         popupTemplate: {
@@ -478,7 +504,8 @@ define([
             classAirspaceLyr,
             vertiportsLyr,
             routeBuffer,
-            uamLyr
+            uamLyr,
+            existingRoutesLyr
         ]
     });
 
