@@ -696,7 +696,8 @@ require([
             }
             existingRoutesLyr.queryFeatures(checkQuery)
                 .then((checkResults) => {
-                    if (checkResults.features.length > 0) {
+                    console.log(checkResults)
+                    if (checkResults.features.length < 1) {
                         createSelectedRoute(routeName);
                     }
                 });
