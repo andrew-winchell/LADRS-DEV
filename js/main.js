@@ -733,7 +733,6 @@ require([
                     let routeGraphic = new Graphic({
                         geometry: route,
                         attributes: {
-                            OBJECTID: objectIdCounter++,
                             route_name: route_name,
                             navReference: navIds
                         }
