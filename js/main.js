@@ -695,7 +695,9 @@ require([
                 where: `route_name = '${routeName}'`
             }
             
-            console.log(existingRoutesLyr.graphics)
+            createSelectedRoute(routeName);
+            
+            existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
         });
 
         function createSelectedRoute(routeName) {
