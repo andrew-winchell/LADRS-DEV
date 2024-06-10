@@ -1233,7 +1233,7 @@ require([
 
         mapView.on("click", (e) => {
             const opts = {
-               include: uamLyr
+               include: existingRoutesLyr
             };
 
             mapView.hitTest(e, opts)
