@@ -1282,7 +1282,7 @@ require([
                 outFields: ["*"],
                 returnGeometry: true,
                 returnZ: true,
-                geometryPrecision: 6
+                maxAllowableOffset: 0
             };
 
             existingRoutesLyr.queryFeatures(query)
