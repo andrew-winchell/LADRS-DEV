@@ -740,7 +740,7 @@ require([
                     });
 
                     console.log(routeGraphic);
-
+                    console.log(typeof existingRoutesLyr.graphics.items)
                     if (existingRoutesLyr.graphics.items.some(routeGraphic)) {
                         console.log("already exists")
                     } else {
