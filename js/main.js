@@ -1027,6 +1027,7 @@ require([
 
             let table = document.getElementById("waypoint-table"),
                 rows = table.getElementsByTagName("tr"),
+                newPoints = [],
                 newVertices = [],
                 i, j, cells;
             
@@ -1048,11 +1049,16 @@ require([
                 });
 
                 let coord = [point.x, point.y, point.z];
+                let routePoint = [point.x, point.y, point.z, cells[4].innerHTML];
 
                 newVertices.push(coord);
+                newPoints.push(routePoint);
             }
 
+            routePoints = newPoints;
             multipointVertices = newVertices;
+
+            console.log(routePoints, multipointVertices);
 
             let polyline = new Polyline({
                 hasZ: true,
@@ -1113,7 +1119,9 @@ require([
 
         $("#route-save").on("click", () => {
 
-            routing.saveNewRoute(routePoints, userLineColor);
+            console.log(routePoints);
+            
+            //routing.saveNewRoute(routePoints, userLineColor);
 
             /*
             // Get the user entered values for the route attributes
