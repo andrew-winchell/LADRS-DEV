@@ -705,7 +705,6 @@ require([
                     let paths = [];
                     let route_name = results.features[0].attributes.route_name;
                     for (let feature of results.features) {
-                        console.log(feature);
                         paths.push(feature.geometry.x, feature.geometry.y, feature.geometry.z);
                     }
 
@@ -714,6 +713,7 @@ require([
                         paths: paths,
                         spatialReference: mapView.spatialReference
                     });
+                    console.log(route)
 
                     let routeGraphic = new Graphic({
                         geometry: route,
@@ -722,6 +722,7 @@ require([
                             route_name: route_name
                         }
                     });
+                    console.log(routeGraphic)
 
                     existingRoutesLyr.applyEdits({
                         addFeatures: [routeGraphic]
