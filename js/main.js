@@ -741,11 +741,11 @@ require([
 
                     console.log(routeGraphic);
 
-                    console.log(existingRoutesLyr.graphics)
-                    if (existingRoutesLyr.graphics.some(routeGraphic)) {
+                    if (existingRoutesLyr.graphics.items.some(routeGraphic)) {
                         console.log("already exists")
+                    } else {
+                        existingRoutesLyr.add(routeGraphic);
                     }
-                    existingRoutesLyr.add(routeGraphic);
                 });
 
         }
