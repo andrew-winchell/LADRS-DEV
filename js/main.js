@@ -1039,7 +1039,8 @@ require([
 
                 let long = cells[1].innerHTML,
                     lat = cells[2].innerHTML,
-                    alt = cells[3].innerHTML;
+                    alt = cells[3].innerHTML,
+                    nav = cells[4].innerHTML;
 
                 let point = new Point({
                     latitude: lat,
@@ -1049,7 +1050,7 @@ require([
                 });
 
                 let coord = [point.x, point.y, point.z];
-                let routePoint = [point.x, point.y, point.z, cells[4].innerHTML];
+                let routePoint = [point.x, point.y, point.z, nav];
 
                 newVertices.push(coord);
                 newPoints.push(routePoint);
@@ -1119,9 +1120,7 @@ require([
 
         $("#route-save").on("click", () => {
 
-            console.log(routePoints);
-            
-            //routing.saveNewRoute(routePoints, userLineColor);
+            routing.saveNewRoute(routePoints, userLineColor);
 
             /*
             // Get the user entered values for the route attributes
