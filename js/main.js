@@ -664,7 +664,8 @@ require([
             multipointVertices = [],
             userLineColor,
             routePoints = [],
-            routeName;
+            routeName
+        let objectIdCounter = 1;
 
         //#endregion
 
