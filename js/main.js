@@ -721,11 +721,13 @@ require([
                     let route_name = results.features[0].attributes.route_name;
 
                     console.log(results);
-                    
+
                     for (let feature of results.features) {
                         paths.push([feature.geometry.x, feature.geometry.y, feature.geometry.z]);
-                        navIds.push(feature)
+                        navIds.push(feature.attributes.nav_id);
                     }
+
+                    console.log(navIds);
 
                     let route = new Polyline({
                         hasZ: true,
@@ -738,7 +740,7 @@ require([
                         attributes: {
                             OBJECTID: objectIdCounter++,
                             route_name: route_name,
-                            //navIds: 
+                            navIds: navIds
                         }
                     });
 
