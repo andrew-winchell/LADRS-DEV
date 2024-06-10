@@ -696,7 +696,6 @@ require([
             }
             existingRoutesLyr.queryFeatures(checkQuery)
                 .then((checkResults) => {
-                    console.log(checkResults)
                     if (checkResults.features.length < 1) {
                         createSelectedRoute(routeName);
                     }
@@ -720,20 +719,20 @@ require([
                     let navIds = [];
                     let route_name = results.features[0].attributes.route_name;
 
-                    console.log(results);
-
                     for (let feature of results.features) {
                         paths.push([feature.geometry.x, feature.geometry.y, feature.geometry.z]);
                         navIds.push(feature.attributes.nav_id);
                     }
 
-                    console.log(navIds);
+                    console.log(paths)
 
                     let route = new Polyline({
                         hasZ: true,
                         paths: paths,
                         spatialReference: mapView.spatialReference
                     });
+
+                    console.log(route)
 
                     let routeGraphic = new Graphic({
                         geometry: route,
@@ -743,6 +742,8 @@ require([
                             navReference: navIds
                         }
                     });
+
+                    console.log(routeGraphic);
 
                     existingRoutesLyr.applyEdits({
                         addFeatures: [routeGraphic]
