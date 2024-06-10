@@ -401,8 +401,21 @@ define([
         minScale: 2500000
     });
 
+    const geojson = {
+        type: "FeatureCollection",
+        features: []
+    };
+      
+    // create a new blob from geojson featurecollection
+    const blob = new Blob([JSON.stringify(geojson)], {
+        type: "application/json"
+    });
+    
+    // URL reference to the blob
+    const uamGeoJSONURL = URL.createObjectURL(blob);
+
     const existingRoutesLyr = new GeoJSONLayer({
-        url: "",
+        url: uamGeoJSONURL,
         title: "Existing Routes",
         fields: [
             {
