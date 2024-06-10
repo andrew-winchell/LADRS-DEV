@@ -739,15 +739,21 @@ require([
                     });
 
                     console.log(routeGraphic);
-                    console.log(typeof existingRoutesLyr.graphics.items)
-                    let checksum = (graphic) => graphic === routeGraphic;
-                    if (existingRoutesLyr.graphics.items.some(checksum)) {
+                    console.log(existingRoutesLyr.graphics.items)
+                    if (isRouteDrawn(existingRoutesLyr, routeGraphic)) {
                         console.log("already exists")
                     } else {
                         existingRoutesLyr.add(routeGraphic);
                     }
                 });
 
+        }
+
+        function isRouteDrawn(graphicsLayer, graphic) {
+            return graphicsLayer.graphics.items.some(function(g) {
+                return JSON.stringify(g.attributes) == JSON.stringify(graphic.attributes) &&
+                       JSON.stringify(g.geometry) == JSON.stringify(graphic.geometry);
+            })
         }
 
         function updateRouteRenderer (objectId, routeSelected) {
