@@ -410,6 +410,11 @@ define([
         title: "Existing Routes",
         fields: [
             {
+                name: "OBJECTID",
+                alias: "ObjectID",
+                type: "string"
+            },
+            {
                 name: "route_name",
                 alias: "Route Name",
                 type: "string"
