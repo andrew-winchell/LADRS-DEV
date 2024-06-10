@@ -1318,7 +1318,10 @@ require([
         function selectedFeatureTable (vertices) {
             $("#waypoint-table tbody tr").remove();
 
+            console.log(vertices)
+            
             for (let v of vertices[0]) {
+                console.log(v)
                 let point = new Point({
                     hasZ: true,
                     x: v[0],
