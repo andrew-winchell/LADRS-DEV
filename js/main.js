@@ -745,9 +745,7 @@ require([
 
                     console.log(routeGraphic);
 
-                    existingRoutesLyr.applyEdits({
-                        addFeatures: [routeGraphic]
-                    });
+                    existingRoutesLyr.add(routeGraphic);
                 });
 
         }

@@ -401,100 +401,104 @@ define([
         minScale: 2500000
     });
 
-    const geojson = {
-        type: "FeatureCollection",
-        features: []
-    };
+    // const geojson = {
+    //     type: "FeatureCollection",
+    //     features: []
+    // };
       
-    // create a new blob from geojson featurecollection
-    const blob = new Blob([JSON.stringify(geojson)], {
-        type: "application/json"
-    });
+    // // create a new blob from geojson featurecollection
+    // const blob = new Blob([JSON.stringify(geojson)], {
+    //     type: "application/json"
+    // });
     
-    // URL reference to the blob
-    const uamGeoJSONURL = URL.createObjectURL(blob);
+    // // URL reference to the blob
+    // const uamGeoJSONURL = URL.createObjectURL(blob);
 
-    const existingRoutesLyr = new GeoJSONLayer({
-        url: uamGeoJSONURL,
-        title: "Existing Routes",
-        editingEnabled: true,
-        fields: [
-            {
-                name: "OBJECTID",
-                alias: "ObjectID",
-                type: "oid"
-            },
-            {
-                name: "route_name",
-                alias: "Route Name",
-                type: "string"
-            },
-            {
-                name: "departing_fac",
-                alias: "Departure Facility",
-                type: "string"
-            },
-            {
-                name: "arriving_fac",
-                alias: "Arrival Facility",
-                type: "string"
-            },
-            {
-                name: "distance",
-                alias: "Distance",
-                type: "double"
-            },
-            {
-                name: "navReference",
-                alias: "Navigational References",
-                type: "string"
-            }
-        ],
-        objectIdField: "OBJECTID", 
-        geometryType: "polyline",
-        spatialReference: { wkid: 4326 },
-        hasZ: true,
-        renderer: {
-            type: "simple",
-            symbol: {
-                type: "simple-line",
-                color: "gray"
-            }
-        },
-        popupTemplate: {
-            title: "{route_name}",
-            content: [
-                {
-                    type: "fields",
-                    fieldInfos: [
-                        {
-                            fieldName: "route_name",
-                            label: "Name"
-                        },
-                        {
-                            fieldName: "departing_fac",
-                            label: "Departure Facility"
-                        },
-                        {
-                            fieldName: "arriving_fac",
-                            label: "Arrival Facility"
-                        },
-                        {
-                            fieldName: "distance",
-                            label: "Distance"
-                        }
-                    ]
-                }
-            ],
-            actions: [
-                {
-                    title: "Edit Route",
-                    id: "edit-attributes",
-                    className: "esri-icon-edit"
-                }
-            ]
-        }
+    const existingRoutesLyr = new GraphicsLayer({
+        title: "UAM Routes",
+        graphics: []
     });
+    // const existingRoutesLyr = new GeoJSONLayer({
+    //     graphics: uamGeoJSONURL,
+    //     title: "Existing Routes",
+    //     editingEnabled: true,
+    //     fields: [
+    //         {
+    //             name: "OBJECTID",
+    //             alias: "ObjectID",
+    //             type: "oid"
+    //         },
+    //         {
+    //             name: "route_name",
+    //             alias: "Route Name",
+    //             type: "string"
+    //         },
+    //         {
+    //             name: "departing_fac",
+    //             alias: "Departure Facility",
+    //             type: "string"
+    //         },
+    //         {
+    //             name: "arriving_fac",
+    //             alias: "Arrival Facility",
+    //             type: "string"
+    //         },
+    //         {
+    //             name: "distance",
+    //             alias: "Distance",
+    //             type: "double"
+    //         },
+    //         {
+    //             name: "navReference",
+    //             alias: "Navigational References",
+    //             type: "string"
+    //         }
+    //     ],
+    //     objectIdField: "OBJECTID", 
+    //     geometryType: "polyline",
+    //     spatialReference: { wkid: 4326 },
+    //     hasZ: true,
+    //     renderer: {
+    //         type: "simple",
+    //         symbol: {
+    //             type: "simple-line",
+    //             color: "gray"
+    //         }
+    //     },
+    //     popupTemplate: {
+    //         title: "{route_name}",
+    //         content: [
+    //             {
+    //                 type: "fields",
+    //                 fieldInfos: [
+    //                     {
+    //                         fieldName: "route_name",
+    //                         label: "Name"
+    //                     },
+    //                     {
+    //                         fieldName: "departing_fac",
+    //                         label: "Departure Facility"
+    //                     },
+    //                     {
+    //                         fieldName: "arriving_fac",
+    //                         label: "Arrival Facility"
+    //                     },
+    //                     {
+    //                         fieldName: "distance",
+    //                         label: "Distance"
+    //                     }
+    //                 ]
+    //             }
+    //         ],
+    //         actions: [
+    //             {
+    //                 title: "Edit Route",
+    //                 id: "edit-attributes",
+    //                 className: "esri-icon-edit"
+    //             }
+    //         ]
+    //     }
+    // });
 
     const uamLyr = new FeatureLayer({
         url: "https://services3.arcgis.com/rKjecbIat1XHvd9J/arcgis/rest/services/UAM/FeatureServer",
