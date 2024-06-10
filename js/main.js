@@ -1319,7 +1319,7 @@ require([
             $("#waypoint-table tbody tr").remove();
 
             console.log(vertices)
-            
+
             for (let v of vertices[0]) {
                 console.log(v)
                 let point = new Point({
@@ -1337,11 +1337,11 @@ require([
                 let nextZ = nextRow.insertCell(3);
         
                 nextVert.innerHTML = nextRow.rowIndex
-                nextX.innerHTML = point.longitude.toFixed(6);
+                nextX.innerHTML = v[0].toFixed(6);
                 nextX.setAttribute("contentEditable", "true");
-                nextY.innerHTML = point.latitude.toFixed(6);
+                nextY.innerHTML = v[1].toFixed(6);
                 nextY.setAttribute("contentEditable", "true");
-                nextZ.innerHTML = (point.z * 3.281).toFixed(0);
+                nextZ.innerHTML = (v[2] * 3.281).toFixed(0);
                 nextZ.setAttribute("contentEditable", "true");
             }
         }
