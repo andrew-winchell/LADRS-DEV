@@ -689,8 +689,10 @@ require([
 
             let wrappedInQuotes = selectedArr.map((routeName) => `'${routeName}'`);
             let itemString = wrappedInQuotes.join(",");
+
+            //console.log()
             
-            existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
+            //existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
         });
 
         function updateRouteRenderer (objectId, routeSelected) {

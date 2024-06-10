@@ -477,7 +477,6 @@ define([
             airportsLyr,
             classAirspaceLyr,
             vertiportsLyr,
-            existingRoutesLyr,
             routeBuffer,
             uamLyr
         ]
