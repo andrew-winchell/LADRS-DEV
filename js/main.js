@@ -694,14 +694,8 @@ require([
             let checkQuery = {
                 where: `route_name = '${routeName}'`
             }
-            existingRoutesLyr.queryFeatures(checkQuery)
-                .then((checkResults) => {
-                    if (checkResults.features.length < 1) {
-                        createSelectedRoute(routeName);
-                    }
-                });
             
-            existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
+            console.log(existingRoutesLyr.graphics)
         });
 
         function createSelectedRoute(routeName) {
