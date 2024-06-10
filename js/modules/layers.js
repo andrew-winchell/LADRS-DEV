@@ -402,6 +402,7 @@ define([
     });
 
     const existingRoutesLyr = new GeoJSONLayer({
+        url: "",
         title: "Existing Routes",
         fields: [
             {
