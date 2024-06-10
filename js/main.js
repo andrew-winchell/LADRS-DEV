@@ -702,8 +702,11 @@ require([
             uamLyr.queryFeatures(query)
                 .then((results) => {
                     console.log(results);
-                    let route_name = results.features[0].attributes.route_name;
                     let paths = [];
+                    let route_name = results.features[0].attributes.route_name;
+                    for (let feature in results.features) {
+                        paths.push(feature.geometry.latitude, feature.geometry.longitude, feature.geometry.z);
+                    }
 
                     let route = new Polyline({
                         hasZ: true,
