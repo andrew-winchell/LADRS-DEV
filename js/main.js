@@ -1281,7 +1281,8 @@ require([
                 where: "OBJECTID = " + objectId,
                 outFields: ["*"],
                 returnGeometry: true,
-                returnZ: true
+                returnZ: true,
+                geometryPrecision: 6
             };
 
             existingRoutesLyr.queryFeatures(query)
