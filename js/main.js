@@ -867,7 +867,7 @@ require([
                                 routePoints.push(point);
 
                                 routing.nextTableRow(point);
-                                routing.drawPrelimPath(routePoints,map(points => points.slice(0,3)), userLineColor, elevationProfile);
+                                routing.drawPrelimPath(routePoints.map(points => points.slice(0,3)), userLineColor, elevationProfile);
                             }).catch((error)  => {
                                 console.error("Error querying layers:", error);
                             });
@@ -923,7 +923,7 @@ require([
                                     routePoints.push(point);
     
                                     routing.nextTableRow(point);
-                                    routing.drawPrelimPath(routePoints,map(points => points.slice(0,3)), userLineColor, elevationProfile);
+                                    routing.drawPrelimPath(routePoints.map(points => points.slice(0,3)), userLineColor, elevationProfile);
                                 }).catch((error)  => {
                                     console.error("Error querying layers:", error);
                                 });
