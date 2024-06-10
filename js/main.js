@@ -706,7 +706,7 @@ require([
                     let route_name = results.features[0].attributes.route_name;
                     for (let feature of results.features) {
                         console.log(feature);
-                        paths.push(feature.geometry.longitude, feature.geometry.latitude, feature.geometry.z);
+                        paths.push(feature.geometry.x, feature.geometry.y, feature.geometry.z);
                     }
 
                     let route = new Polyline({
