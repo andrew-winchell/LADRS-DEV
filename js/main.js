@@ -1255,9 +1255,7 @@ require([
             mapView.hitTest(e, opts)
                 .then((r) => {
                     if (r.results.length) {
-                        console.log(r)
-                        oid = r.results[0].graphic.attributes.OBJECTID;
-                        selectExistingRoute(oid, activeView.type);
+                        console.log(r);
                     }
                 });
         });
