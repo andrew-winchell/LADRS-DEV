@@ -723,7 +723,9 @@ require([
                         }
                     });
 
-                    existingRoutesLyr.source.add(routeGraphic);
+                    existingRoutesLyr.applyEdits({
+                        addFeatures: [routeGraphic]
+                    });
                 })
             
             //existingRoutesLyr.definitionExpression = "route_name IN (" + itemString + ")";
