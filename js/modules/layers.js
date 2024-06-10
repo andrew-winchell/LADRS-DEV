@@ -397,8 +397,7 @@ define([
                 height: "15px"
             }
         },
-        minScale: 2500000,
-        definitionExpression: "Program = 'Archer'"
+        minScale: 2500000
     });
 
     const routesFeatureSet = new FeatureSet({
