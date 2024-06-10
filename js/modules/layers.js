@@ -438,6 +438,7 @@ define([
         objectIdField: "OBJECTID", 
         geometryType: "polyline",
         spatialReference: { wkid: 4326 },
+        hasZ: true,
         renderer: {
             type: "simple",
             symbol: {
