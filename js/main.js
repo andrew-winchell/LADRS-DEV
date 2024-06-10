@@ -720,15 +720,11 @@ require([
                         navIds.push(feature.attributes.nav_id);
                     }
 
-                    console.log(paths)
-
                     let route = new Polyline({
                         hasZ: true,
                         paths: paths,
                         spatialReference: mapView.spatialReference
                     });
-
-                    console.log(route)
 
                     let routeGraphic = new Graphic({
                         geometry: route,
@@ -738,10 +734,9 @@ require([
                         }
                     });
 
-                    console.log(routeGraphic);
-                    console.log(existingRoutesLyr.graphics.items)
                     let existingGraphic = isRouteDrawn(existingRoutesLyr, routeGraphic);
                     if (existingGraphic) {
+                        console.log(existingGraphic);
                         existingRoutesLyr.remove(existingGraphic);
                     } else {
                         existingRoutesLyr.add(routeGraphic);
