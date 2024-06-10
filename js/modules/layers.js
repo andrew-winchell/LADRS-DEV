@@ -1,10 +1,11 @@
 define([
     "esri/rest/support/FeatureSet",
     "esri/layers/FeatureLayer",
+    "esri/layers/GeoJSONLayer",
     "esri/layers/GraphicsLayer",
     "esri/Map",
     "js/modules/userAuthentication.js",
-], (FeatureSet, FeatureLayer, GraphicsLayer, Map, userAuthentication) => {
+], (FeatureSet, FeatureLayer, GeoJSONLayer, GraphicsLayer, Map, userAuthentication) => {
 
     userAuthentication.authenticateUser();
 
@@ -400,12 +401,7 @@ define([
         minScale: 2500000
     });
 
-    const routesFeatureSet = new FeatureSet({
-        features: []
-    });
-
-    const existingRoutesLyr = new FeatureLayer({
-        source: routesFeatureSet.features,
+    const existingRoutesLyr = new GeoJSONLayer({
         title: "Existing Routes",
         fields: [
             {
