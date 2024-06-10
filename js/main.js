@@ -1287,7 +1287,7 @@ require([
                             .then(() => {
                                 $("#waypoint-list").css("display", "block");
 
-                                selectedFeatureTable(selectedFeature.geometry.paths);
+                                selectedFeatureTable(selectedFeature.geometry.paths[0], selectedFeature.attributes.navReference);
 
                                 selectedFeatureProfile(selectedFeature.geometry.paths);
 
@@ -1323,10 +1323,14 @@ require([
                 });              
         }
 
-        function selectedFeatureTable (vertices) {
+        function selectedFeatureTable (vertices, navReference) {
             $("#waypoint-table tbody tr").remove();
+            let navIds = navReference.split(",");
 
-            for (let v of vertices[0]) {    
+            for (let i=0; i<vertices.length; i++) {
+                let v = vertices[i];
+                let n = navIds[i];
+
                 let nextRow = $("#waypoint-table tbody")[0].insertRow(-1);
                 let nextVert = nextRow.insertCell(0);
                 let nextX = nextRow.insertCell(1);
@@ -1341,7 +1345,7 @@ require([
                 nextY.setAttribute("contentEditable", "true");
                 nextZ.innerHTML = (v[2] * 3.281).toFixed(0);
                 nextZ.setAttribute("contentEditable", "true");
-                nextNav.innerHTML = "";
+                nextNav.innerHTML = n;
             }
         }
 
