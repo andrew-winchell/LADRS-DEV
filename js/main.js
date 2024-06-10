@@ -1276,7 +1276,9 @@ require([
                 });
         });
 
-        function selectExistingRoute (objectId, dimensions) {
+        async function selectExistingRoute (objectId, dimensions) {
+            const uamLayerView = await mapView.whenLayerView(existingRoutesLyr);
+
             const query = {
                 where: "OBJECTID = " + objectId,
                 outFields: ["*"],
@@ -1285,7 +1287,7 @@ require([
                 maxAllowableOffset: 0
             };
 
-            existingRoutesLyr.queryFeatures(query)
+            uamLayerView.queryFeatures(query)
                 .then((r) => {
                     console.log(r)
                     selectedFeature = r.features[0];
