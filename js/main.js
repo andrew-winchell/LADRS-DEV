@@ -1318,18 +1318,7 @@ require([
         function selectedFeatureTable (vertices) {
             $("#waypoint-table tbody tr").remove();
 
-            console.log(vertices)
-
-            for (let v of vertices[0]) {
-                console.log(v)
-                let point = new Point({
-                    hasZ: true,
-                    x: v[0],
-                    y: v[1],
-                    z: v[2],
-                    spatialReference: mapView.spatialReference
-                });
-    
+            for (let v of vertices[0]) {    
                 let nextRow = $("#waypoint-table tbody")[0].insertRow(-1);
                 let nextVert = nextRow.insertCell(0);
                 let nextX = nextRow.insertCell(1);
@@ -1352,6 +1341,8 @@ require([
                 spatialReference: mapView.spatialReference,
                 paths: vertices
             });
+
+            console.log(polyline)
 
             const graphic = new Graphic({
                 geometry: polyline,
