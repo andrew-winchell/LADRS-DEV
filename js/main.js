@@ -717,9 +717,14 @@ require([
             uamLyr.queryFeatures(query)
                 .then((results) => {
                     let paths = [];
+                    let navIds = [];
                     let route_name = results.features[0].attributes.route_name;
+
+                    console.log(results);
+                    
                     for (let feature of results.features) {
                         paths.push([feature.geometry.x, feature.geometry.y, feature.geometry.z]);
+                        navIds.push(feature)
                     }
 
                     let route = new Polyline({
@@ -732,7 +737,8 @@ require([
                         geometry: route,
                         attributes: {
                             OBJECTID: objectIdCounter++,
-                            route_name: route_name
+                            route_name: route_name,
+                            //navIds: 
                         }
                     });
 
@@ -1324,6 +1330,7 @@ require([
                 let nextX = nextRow.insertCell(1);
                 let nextY = nextRow.insertCell(2);
                 let nextZ = nextRow.insertCell(3);
+                let nextNav = nextRow.insertCell(4);
         
                 nextVert.innerHTML = nextRow.rowIndex
                 nextX.innerHTML = v[0].toFixed(6);
@@ -1332,17 +1339,16 @@ require([
                 nextY.setAttribute("contentEditable", "true");
                 nextZ.innerHTML = (v[2] * 3.281).toFixed(0);
                 nextZ.setAttribute("contentEditable", "true");
+                nextNav.innerHTML = "";
             }
         }
 
         function selectedFeatureProfile (vertices) {
             let polyline = new Polyline({
                 hasZ: true,
-                spatialReference: {wkid: 4326},
+                spatialReference: { wkid: 4326 },
                 paths: vertices
             });
-
-            console.log(polyline)
 
             const graphic = new Graphic({
                 geometry: polyline,

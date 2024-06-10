@@ -434,6 +434,11 @@ define([
                 alias: "Distance",
                 type: "double"
             },
+            {
+                name: "navReference",
+                alias: "Navigational References",
+                type: "string"
+            }
         ],
         objectIdField: "OBJECTID", 
         geometryType: "polyline",
