@@ -477,8 +477,7 @@ define([
                     className: "esri-icon-edit"
                 }
             ]
-        },
-        definitionExpression: "1=0"
+        }
     });
 
     const uamLyr = new FeatureLayer({
