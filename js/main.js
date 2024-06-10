@@ -1449,6 +1449,7 @@ require([
         });
 
         existingRoutesLyr.on("edits", (e) => {
+            console.log(e);
             // After a route is deleted
             if (e.deletedFeatures.length > 0) {
 
