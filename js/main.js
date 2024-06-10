@@ -740,8 +740,9 @@ require([
 
                     console.log(routeGraphic);
                     console.log(existingRoutesLyr.graphics.items)
-                    if (isRouteDrawn(existingRoutesLyr, routeGraphic)) {
-                        console.log("already exists")
+                    let existingGraphic = isRouteDrawn(existingRoutesLyr, routeGraphic);
+                    if (existingGraphic) {
+                        existingRoutesLyr.remove(existingGraphic);
                     } else {
                         existingRoutesLyr.add(routeGraphic);
                     }
@@ -750,7 +751,7 @@ require([
         }
 
         function isRouteDrawn(graphicsLayer, graphic) {
-            return graphicsLayer.graphics.items.some(function(g) {
+            return graphicsLayer.graphics.items.find(function(g) {
                 return JSON.stringify(g.attributes) == JSON.stringify(graphic.attributes) &&
                        JSON.stringify(g.geometry) == JSON.stringify(graphic.geometry);
             })
