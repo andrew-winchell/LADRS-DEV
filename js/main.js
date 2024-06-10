@@ -741,7 +741,7 @@ require([
 
                     console.log(routeGraphic);
 
-                    console.log(existingRoutesLyr.graphics.some(routeGraphic))
+                    console.log(existingRoutesLyr.graphics)
                     if (existingRoutesLyr.graphics.some(routeGraphic)) {
                         console.log("already exists")
                     }
