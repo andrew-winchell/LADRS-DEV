@@ -719,7 +719,6 @@ require([
                         arrFac = results.features[0].attributes.arriving_fac,
                         displayColor = results.features[0].attributes.display_color;
 
-
                     for (let feature of results.features) {
                         paths.push([feature.geometry.x, feature.geometry.y, feature.geometry.z]);
                         navIds.push(feature.attributes.nav_id);
@@ -795,7 +794,7 @@ require([
 
         function createRouteBuffer(routeGraphic) {
             
-            const buffer = geometryEngine.buffer(routeGraphic.geometry, 0.3, "nautical-miles");
+            const buffer = geometryEngine.geodesicBuffer(routeGraphic.geometry, 0.3, "nautical-miles");
             
             let bufferGraphic = new Graphic({
                 geometry: buffer,
@@ -1493,66 +1492,66 @@ require([
             }
         );
 
-        mapView.when(() => {
-            editor = new Editor({
-                view: mapView,
-                visibleElements: {
-                    snappingControls: false,
-                    sketchTooltipControls: false
-                },
-                snappingOptions: {
-                    enabled: true,
-                    selfEnabled: false,
-                    featureSources: [
-                        {
-                            layer: navaidsLyr,
-                            enabled: true
-                        },
-                        {
-                            layer: fixesLyr,
-                            enabled: true
-                        },
-                        {
-                            layer: airportsLyr,
-                            enabled: true
-                        },
-                        {
-                            layer: vertiportsLyr,
-                            enabled: true
-                        }
-                    ]
-                },
-                tooltipOptions: { enabled: true },
-                labelOptions: { enabled: true },
-                container: document.createElement("div"),
-                layerInfos: [
-                    {
-                        layer: existingRoutesLyr,
-                        formTemplate: {
-                            title: "Route Attributes",
-                            description: "Enter or Modify all route attributes below.",
-                            elements: [
-                                {
-                                    type: "field",
-                                    fieldName: "route_name",
-                                    label: "Route Name"
-                                },
-                                {
-                                    type: "field",
-                                    fieldName: "departing_fac",
-                                    label: "Departing Facility"
-                                },
-                                {
-                                    type: "field",
-                                    fieldName: "arriving_fac",
-                                    label: "Arriving Facility"
-                                }
-                            ]
-                        }
-                    }
-                ]
-            })
-        });
+        // mapView.when(() => {
+        //     editor = new Editor({
+        //         view: mapView,
+        //         visibleElements: {
+        //             snappingControls: false,
+        //             sketchTooltipControls: false
+        //         },
+        //         snappingOptions: {
+        //             enabled: true,
+        //             selfEnabled: false,
+        //             featureSources: [
+        //                 {
+        //                     layer: navaidsLyr,
+        //                     enabled: true
+        //                 },
+        //                 {
+        //                     layer: fixesLyr,
+        //                     enabled: true
+        //                 },
+        //                 {
+        //                     layer: airportsLyr,
+        //                     enabled: true
+        //                 },
+        //                 {
+        //                     layer: vertiportsLyr,
+        //                     enabled: true
+        //                 }
+        //             ]
+        //         },
+        //         tooltipOptions: { enabled: true },
+        //         labelOptions: { enabled: true },
+        //         container: document.createElement("div"),
+        //         layerInfos: [
+        //             {
+        //                 layer: existingRoutesLyr,
+        //                 formTemplate: {
+        //                     title: "Route Attributes",
+        //                     description: "Enter or Modify all route attributes below.",
+        //                     elements: [
+        //                         {
+        //                             type: "field",
+        //                             fieldName: "route_name",
+        //                             label: "Route Name"
+        //                         },
+        //                         {
+        //                             type: "field",
+        //                             fieldName: "departing_fac",
+        //                             label: "Departing Facility"
+        //                         },
+        //                         {
+        //                             type: "field",
+        //                             fieldName: "arriving_fac",
+        //                             label: "Arriving Facility"
+        //                         }
+        //                     ]
+        //                 }
+        //             }
+        //         ]
+        //     })
+        // });
 
         existingRoutesLyr.on("edits", (e) => {
             console.log(e);
