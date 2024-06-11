@@ -1645,8 +1645,8 @@ require([
             if (event.state === 'active') {
                 console.log(event.graphics);
             } else if (event.state === 'complete') {
-                console.log(event.graphics);
-                selectedFeatureTable(event.graphics.geometry.paths, event.graphics.attributes.navReference)
+                console.log(event.graphics[0]);
+                selectedFeatureTable(event.graphics[0].geometry.paths, event.graphics[0].attributes.navReference)
             }
         })
 
