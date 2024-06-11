@@ -122,7 +122,8 @@ define([
                 }
             ]
         },
-        minScale: 2500000
+        minScale: 2500000,
+        visible: false
     });
 
     const classAirspaceLyr = new FeatureLayer({
@@ -271,7 +272,8 @@ define([
                 }
             ]
         },
-        minScale: 1500000
+        minScale: 1500000,
+        visible: false
     });
 
     const navaidsLyr = new FeatureLayer({
@@ -310,7 +312,8 @@ define([
         elevationInfo: {
             mode: "on-the-ground"
         },
-        minScale: 1500000
+        minScale: 1500000,
+        visible: false
     });
 
     const obstaclesLyr = new FeatureLayer({
