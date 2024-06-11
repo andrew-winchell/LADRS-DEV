@@ -72,8 +72,6 @@ define([
     }
 
     function saveNewRoute(points, lineColor) {
-        console.log(points);
-
         let addPoints = [];
         let path = [];
         let point_seq = 10;
@@ -89,8 +87,10 @@ define([
             spatialReference: mapView.spatialReference
         });
 
+        // Calculate the distance of the route
         let distance = geometryEngine.geodesicLength(polyline, "nautical-miles").toFixed(2);
 
+        // Loop through the line vertices and create new point graphics for each
         for (let p of points) {
             let point = new Point({
                 x: p[0],
@@ -121,30 +121,11 @@ define([
             point_seq += 10;
         }
 
-        // // Create a new multipoint geometry using the X/Y/Z from the points array
-        // let multipoint = new Multipoint({
-        //     points: points.map(point => point.slice(0,3)),
-        //     spatialReference: mapView.spatialReference
-        // });
-
-        // // Create a multipoint graphic using the geometry and set the attributes of the graphic
-        // let multipointGraphic = new Graphic({
-        //     geometry: multipoint,
-        //     attributes: {
-        //         "route_name": $("#route-name")[0].value, // pull from route save modal
-        //         "departing_fac": $("#route-dep")[0].value, // pull from route save modal
-        //         "arriving_fac": $("#route-arr")[0].value, // pull from route save modal
-        //         "display_color": lineColor,
-        //         "nav_id": points.map(point => point[3]).join(","), // comma delimited list of fixes including blanks
-        //     }
-        // });
-
-        // Assign the graphic as an add feature
+        // Send the collection of points as adds to the feature service
         const edits = {
             addFeatures: addPoints
         };
 
-        console.log(uamLyr);
         // Send the edits to the server and then update the view
         uamLyr.applyEdits(edits)
             .then((r) => {
@@ -207,7 +188,6 @@ define([
 
         uamLyr.queryFeatures(query)
             .then((results) => {
-                console.log(results);
                 const uniqueRoutes = new Set();
                 for (let feature of results.features) {
                     const routeName = feature.attributes.route_name;
