@@ -1641,6 +1641,14 @@ require([
             }
         });
 
+        routeEditSketch.on("update", (event) => {
+            if (event.state === 'active') {
+                console.log(event.graphics);
+            } else if (event.state === 'complete') {
+                console.log(event.graphics);
+            }
+        })
+
         function editRouteAttributes(graphic) {
 
             routeEditSketch.layer = existingRoutesLyr;
