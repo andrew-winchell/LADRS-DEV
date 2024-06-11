@@ -1255,7 +1255,7 @@ require([
             mapView.hitTest(e, opts)
                 .then((r) => {
                     if (r.results.length) {
-                        console.log(r);
+                        selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference);
                     }
                 });
         });
@@ -1268,7 +1268,6 @@ require([
             sceneView.hitTest(e, opts)
                 .then((r) => {
                     if (r.results.length) {
-                        oid = r.results[0].graphic.attributes.OBJECTID;
                         selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference);
                     }
                 });
