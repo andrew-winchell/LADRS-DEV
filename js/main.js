@@ -819,7 +819,7 @@ require([
         }
 
         function isBufferDrawn(routeBuffer, bufferGraphic) {
-            return routeBuffer.graphics.item.find(function(g) {
+            return routeBuffer.graphics.items.find(function(g) {
                 return JSON.stringify(g.attributes) == JSON.stringify(bufferGraphic.attributes) &&
                 JSON.stringify(g.geometry) == JSON.stringify(bufferGraphic.geometry);
             })
