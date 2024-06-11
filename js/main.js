@@ -1338,7 +1338,7 @@ require([
                 .then((r) => {
                     if (r.results.length) {
                         console.log(r)
-                        selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference);
+                        selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference, "2D");
                     }
                 });
         });
@@ -1351,42 +1351,26 @@ require([
             sceneView.hitTest(e, opts)
                 .then((r) => {
                     if (r.results.length) {
-                        selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference);
+                        selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference, "3D");
                     }
                 });
         });
 
-        function selectExistingRoute (graphic, path, navReference) {
+        function selectExistingRoute (graphic, path, navReference, dimensions) {
             selectedFeatureTable(path, navReference);
             selectedFeatureProfile(path);
 
             $("#waypoint-list").css("display", "block");
 
-            mapView.openPopup({
-                features: [graphic]
-            });
-
-            //         } else if (dimensions == "3d") {
-            //             sceneView
-            //                 .goTo(selectedFeature.geometry.extent.expand(2))
-            //                 .then(() => {
-            //                     $("#waypoint-list").css("display", "block");
-
-            //                     selectedFeatureTable(selectedFeature.geometry.paths);
-
-            //                     selectedFeatureProfile(selectedFeature.geometry.paths);
-
-            //                     sceneView.openPopup({
-            //                         features: [selectedFeature]
-            //                     });
-            //                 })
-            //                 .catch((error) => {
-            //                     if (error.name != "AbortError") {
-            //                         console.log(error);
-            //                     }
-            //                 });
-            //         }
-            //     });              
+            if (dimensions == "2D") {
+                mapView.openPopup({
+                    features: [graphic]
+                });
+            } else if (dimensions == "3D") {
+                sceneView.openPopup({
+                    features: [graphic]
+                });
+            }         
         }
 
         function selectedFeatureTable (vertices, navReference) {
