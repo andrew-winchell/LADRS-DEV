@@ -809,11 +809,13 @@ require([
                 },
                 attributes: routeGraphic.attributes
             });
-
+            console.log(bufferGraphic)
             if (toDraw == true) {
                 routeBuffer.add(bufferGraphic)
+                console.log("add")
             } else if (toDraw == false) {
                 routeBuffer.remove(bufferGraphic);
+                console.log("remove")
             }
         }
 
