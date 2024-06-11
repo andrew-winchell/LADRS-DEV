@@ -1436,6 +1436,14 @@ require([
             () => mapView.popup,
             "trigger-action",
             (e) => {
+                
+                const routeEditSketch = new Sketch({
+                    view: mapView,
+                    layer: existingRoutesLyr,
+                    availableCreateTools: [],
+                    creationMode: "update"
+                });
+
                 console.log(e);
                 if (e.action.id === "edit-attributes") {
                     $("#save-vertices").css("display", "block");
@@ -1634,13 +1642,6 @@ require([
                 });
         });
 
-        const routeEditSketch = new Sketch({
-            view: mapView,
-            layer: existingRoutesLyr,
-            availableCreateTools: [],
-            creationMode: "update"
-        });
-        
         function editRouteAttributes(graphic) {
             const sketch = new Sketch({
                 view: mapView,
