@@ -714,9 +714,9 @@ require([
                     let paths = [],
                         navIds = [],
                         route_name = results.features[0].attributes.route_name,
-                        distance = results.features[0].distance,
-                        depFac = results.features[0].departing_fac,
-                        arrFac = results.features[0].arriving_fac;
+                        distance = results.features[0].attributes.distance,
+                        depFac = results.features[0].attributes.departing_fac,
+                        arrFac = results.features[0].attributes.arriving_fac;
 
 
                     for (let feature of results.features) {
