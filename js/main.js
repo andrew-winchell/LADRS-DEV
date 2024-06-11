@@ -1440,7 +1440,7 @@ require([
                 if (e.action.id === "edit-attributes") {
                     $("#save-vertices").css("display", "block");
                     console.log(mapView.popup.selectedFeature);
-                    editRouteAttributes();
+                    editRouteAttributes(mapView.popup.selectedFeature);
                 }
             }
         );
@@ -1622,13 +1622,13 @@ require([
                 });
         });
 
-        function editRouteAttributes () {
+        function editRouteAttributes(graphic) {
             const sketch = new Sketch({
                 view: mapView,
                 layer: existingRoutesLyr,
                 creationMode: "update",
                 availableCreateTools: [],
-                //updateGraphics: [],
+                updateGraphics: [graphic],
                 state: "active",
                 defaultUpdateOptions: {
                     tool: "reshape",
