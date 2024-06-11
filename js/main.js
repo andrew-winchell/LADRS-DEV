@@ -1311,6 +1311,7 @@ require([
         function selectExistingRoute (graphic, path, navReference) {
             console.log(graphic, path, navReference);
             selectedFeatureTable(path, navReference);
+            selectedFeatureProfile(path);
 
             $("#waypoint-list").css("display", "block");
 
@@ -1380,6 +1381,14 @@ require([
                 let n = navReference[i];
                 console.log(v,n)
 
+                let point = new Point({
+                    hasZ: true,
+                    spatialReference: { wkid: 4326 },
+                    x: v[0],
+                    y: v[1],
+                    z: v[2]
+                });
+
                 let nextRow = $("#waypoint-table tbody")[0].insertRow(-1);
                 let nextVert = nextRow.insertCell(0);
                 let nextX = nextRow.insertCell(1);
@@ -1388,9 +1397,9 @@ require([
                 let nextNav = nextRow.insertCell(4);
         
                 nextVert.innerHTML = nextRow.rowIndex
-                nextX.innerHTML = v[0].toFixed(6);
+                nextX.innerHTML = point.longitude.toFixed(6);
                 nextX.setAttribute("contentEditable", "true");
-                nextY.innerHTML = v[1].toFixed(6);
+                nextY.innerHTML = point.latitude.toFixed(6);
                 nextY.setAttribute("contentEditable", "true");
                 nextZ.innerHTML = (v[2] * 3.281).toFixed(0);
                 nextZ.setAttribute("contentEditable", "true");
