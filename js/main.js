@@ -1439,7 +1439,6 @@ require([
                 console.log(e);
                 if (e.action.id === "edit-attributes") {
                     $("#save-vertices").css("display", "block");
-                    console.log(mapView.popup.selectedFeature);
                     editRouteAttributes(mapView.popup.selectedFeature);
                 }
             }
@@ -1646,12 +1645,13 @@ require([
                 //console.log(event.graphics);
                 //selectedFeatureTable(event.graphics[0].geometry.paths[0], event.graphics[0].attributes.navReference);
             } else if (event.state === 'complete') {
-                console.log(event.graphics[0]);
+                //console.log(event.graphics[0]);
                 //selectedFeatureTable(event.graphics[0].geometry.paths[0], event.graphics[0].attributes.navReference);
             }
         })
 
         function deactivateSketch() {
+            console.log("deactivate")
             routeEditSketch.cancel();
             mapView.popup.close();
         }
@@ -1663,21 +1663,21 @@ require([
             if (results.length > 0) {
                 // Check if the clicked graphic is part of the editable layer
                 var graphic = results.filter(function(result) {
-                return result.graphic.layer === existingRoutesLyr;
+                    return result.graphic.layer === existingRoutesLyr;
                 })[0]?.graphic;
 
                 if (graphic) {
-                // If the clicked graphic is different from the active graphic, deactivate the Sketch widget
-                if (!routeEditSketch.updateGraphics.includes(graphic)) {
-                    deactivateSketch();
-                    mapView.popup.open({
-                        location: event.mapPoint,
-                        features: [graphic]
-                    });
-                }
+                    // If the clicked graphic is different from the active graphic, deactivate the Sketch widget
+                    if (!routeEditSketch.updateGraphics.includes(graphic)) {
+                        deactivateSketch();
+                        mapView.popup.open({
+                            location: event.mapPoint,
+                            features: [graphic]
+                        });
+                    }
                 } else {
-                // If clicked outside of any graphic, deactivate the Sketch widget and close the popup
-                deactivateSketch();
+                    // If clicked outside of any graphic, deactivate the Sketch widget and close the popup
+                    deactivateSketch();
                 }
             } else {
                 // If no graphic was clicked, deactivate the Sketch widget and close the popup
