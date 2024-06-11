@@ -776,11 +776,11 @@ require([
 
                     let existingGraphic = isRouteDrawn(existingRoutesLyr, routeGraphic);
                     if (existingGraphic) {
-                        console.log(existingGraphic);
                         existingRoutesLyr.remove(existingGraphic);
+                        createRouteBuffer(routeGraphic, false);
                     } else {
                         existingRoutesLyr.add(routeGraphic);
-                        createRouteBuffer(routeGraphic);
+                        createRouteBuffer(routeGraphic, true);
                     }
                 });
 
@@ -793,23 +793,28 @@ require([
             })
         }
 
-        function createRouteBuffer(routeGraphic) {
-            console.log(routeGraphic);
+        function createRouteBuffer(routeGraphic, toDraw) {
+            
             const buffer = geometryEngine.buffer(routeGraphic.geometry, 0.3, "nautical-miles");
-            routeBuffer.add(
-                new Graphic({
-                    geometry: buffer,
-                    symbol: {
-                        type: "simple-fill",
-                        color: [255, 20, 20, 0.25],
-                        outline: {
-                            color: [0, 0, 0, 0.25],
-                            width: 1
-                        }
-                    },
-                    attributes: routeGraphic.attributes
-                })
-            )
+            
+            let bufferGraphic = new Graphic({
+                geometry: buffer,
+                symbol: {
+                    type: "simple-fill",
+                    color: [255, 20, 20, 0.25],
+                    outline: {
+                        color: [0, 0, 0, 0.25],
+                        width: 1
+                    }
+                },
+                attributes: routeGraphic.attributes
+            });
+
+            if (toDraw == true) {
+                routeBuffer.add(bufferGraphic)
+            } else if (toDraw == false) {
+                routeBuffer.remove(bufferGraphic);
+            }
         }
 
         function updateRouteRenderer(objectId, routeSelected) {
