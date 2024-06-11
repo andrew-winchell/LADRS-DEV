@@ -1675,6 +1675,8 @@ require([
                 layer: existingRoutesLyr,
                 creationMode: "update"
             });
+            
+            mapView.ui.add(sketch, "top-right");
             // if (!editor.activeWorflow) {
             //     mapView.popup.visible = false;
 
