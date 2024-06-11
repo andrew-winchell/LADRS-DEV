@@ -1412,7 +1412,7 @@ require([
         function selectedFeatureProfile (vertices) {
             let polyline = new Polyline({
                 hasZ: true,
-                spatialReference: { wkid: 4326 },
+                spatialReference: { wkid: 3857 },
                 paths: vertices
             });
 
