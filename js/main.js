@@ -1357,7 +1357,6 @@ require([
         });
 
         function selectExistingRoute (graphic, path, navReference) {
-            console.log(graphic, path, navReference);
             selectedFeatureTable(path, navReference);
             selectedFeatureProfile(path);
 
@@ -1366,38 +1365,7 @@ require([
             mapView.openPopup({
                 features: [graphic]
             });
-            // const query = {
-            //     where: "OBJECTID = " + objectId,
-            //     outFields: ["*"],
-            //     returnGeometry: true,
-            //     returnZ: true,
-            //     maxAllowableOffset: 0
-            // };
 
-            // existingRoutesLyr.queryFeatures(query)
-            //     .then((r) => {
-            //         console.log(r)
-            //         selectedFeature = r.features[0];
-
-            //         if (dimensions == "2d") {
-            //             mapView
-            //                 .goTo(selectedFeature.geometry.extent.expand(2))
-            //                 .then(() => {
-            //                     $("#waypoint-list").css("display", "block");
-
-            //                     selectedFeatureTable(selectedFeature.geometry.paths[0], selectedFeature.attributes.navReference);
-
-            //                     selectedFeatureProfile(selectedFeature.geometry.paths);
-
-            //                     mapView.openPopup({
-            //                         features: [selectedFeature]
-            //                     });
-            //                 })
-            //                 .catch((error) => {
-            //                     if (error.name != "AbortError") {
-            //                         console.log(error);
-            //                     }
-            //                 });
             //         } else if (dimensions == "3d") {
             //             sceneView
             //                 .goTo(selectedFeature.geometry.extent.expand(2))
@@ -1484,6 +1452,7 @@ require([
             () => mapView.popup,
             "trigger-action",
             (e) => {
+                console.log(e);
                 if (e.action.id === "edit-attributes") {
                     $("#save-vertices").css("display", "block");
                     
@@ -1673,9 +1642,16 @@ require([
             const sketch = new Sketch({
                 view: mapView,
                 layer: existingRoutesLyr,
-                creationMode: "update"
+                creationMode: "update",
+                //updateGraphics: [],
+                defaultUpdateOptions: {
+                    tool: "reshape",
+                    enableZ: true,
+                    enableScaling: false,
+                    enableRotation: false
+                }
             });
-            
+
             mapView.ui.add(sketch, "top-right");
             // if (!editor.activeWorflow) {
             //     mapView.popup.visible = false;
