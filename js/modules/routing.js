@@ -200,7 +200,7 @@ define([
     function populateExistingRoutes() {
         const query = {
             where: "1=1",
-            outFields: ["OBJECTID", "route_name"],
+            outFields: ["*"],
             hasZ: true,
             returnGeometry: true
         };
