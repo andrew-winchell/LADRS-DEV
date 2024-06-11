@@ -1383,7 +1383,7 @@ require([
 
                 let point = new Point({
                     hasZ: true,
-                    spatialReference: { wkid: 4326 },
+                    spatialReference: { wkid: 3857 },
                     x: v[0],
                     y: v[1],
                     z: v[2]
