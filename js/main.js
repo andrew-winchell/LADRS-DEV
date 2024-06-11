@@ -1256,7 +1256,7 @@ require([
                 .then((r) => {
                     if (r.results.length) {
                         console.log(r)
-                        selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference[0]);
+                        selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference);
                     }
                 });
         });
