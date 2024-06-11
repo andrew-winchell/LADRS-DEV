@@ -749,15 +749,15 @@ require([
                         },
                         popupTemplate: {
                             title: route_name,
-                            content: popupText
-                        },
-                        actions: [
-                            {
-                                title: "Edit Route",
-                                id: "edit-attributes",
-                                className: "esri-icon-edit"
-                            }
-                        ]
+                            content: popupText,
+                            actions: [
+                                {
+                                    title: "Edit Route",
+                                    id: "edit-attributes",
+                                    className: "esri-icon-edit"
+                                }
+                            ]
+                        }
                     });
 
                     let existingGraphic = isRouteDrawn(existingRoutesLyr, routeGraphic);
