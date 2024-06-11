@@ -1336,7 +1336,7 @@ require([
         }
 
         function selectedFeatureTable (vertices, navReference) {
-            console.log(vertices, navReference);
+            console.log(typeof navReference);
             $("#waypoint-table tbody tr").remove();
             let navIds = navReference.split(",");
 
