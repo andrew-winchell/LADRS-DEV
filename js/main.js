@@ -730,7 +730,16 @@ require([
                         spatialReference: mapView.spatialReference
                     });
 
-                    let popupText = `test`;
+                    let popupText = `<table>
+                                        <tr>
+                                            <td>Route Name</th>
+                                            <td>{route_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Departing From</th>
+                                            <td>{depFac}</td>
+                                        </tr>
+                                    </table>`;
 
                     let routeGraphic = new Graphic({
                         geometry: route,
@@ -741,7 +750,14 @@ require([
                         popupTemplate: {
                             title: route_name,
                             content: popupText
-                        }
+                        },
+                        actions: [
+                            {
+                                title: "Edit Route",
+                                id: "edit-attributes",
+                                className: "esri-icon-edit"
+                            }
+                        ]
                     });
 
                     let existingGraphic = isRouteDrawn(existingRoutesLyr, routeGraphic);
