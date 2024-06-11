@@ -1363,12 +1363,10 @@ require([
             $("#waypoint-list").css("display", "block");
 
             if (dimensions == "2D") {
-                routeEditSketch.cancel();
                 mapView.openPopup({
                     features: [graphic]
                 });
             } else if (dimensions == "3D") {
-                routeEditSketch.cancel();
                 sceneView.openPopup({
                     features: [graphic]
                 });
@@ -1624,9 +1622,11 @@ require([
                 });
         });
 
+        let routeEditSketch;
+
         function editRouteAttributes(graphic) {
 
-            const routeEditSketch = new Sketch({
+            routeEditSketch = new Sketch({
                 view: mapView,
                 creationMode: "update",
                 layer: existingRoutesLyr,
