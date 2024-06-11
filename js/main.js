@@ -1269,13 +1269,18 @@ require([
                 .then((r) => {
                     if (r.results.length) {
                         oid = r.results[0].graphic.attributes.OBJECTID;
-                        selectExistingRoute(r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference);
+                        selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference);
                     }
                 });
         });
 
-        function selectExistingRoute (path, navReference) {
+        function selectExistingRoute (graphic, path, navReference) {
+            console.log(graphic, path, navReference);
             selectedFeatureTable(path, navReference);
+
+            mapView.openPopup({
+                features: [graphic]
+            });
             // const query = {
             //     where: "OBJECTID = " + objectId,
             //     outFields: ["*"],
@@ -1332,6 +1337,7 @@ require([
         }
 
         function selectedFeatureTable (vertices, navReference) {
+            console.log(vertices, navReference);
             $("#waypoint-table tbody tr").remove();
             let navIds = navReference.split(",");
 
