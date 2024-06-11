@@ -1269,65 +1269,66 @@ require([
                 .then((r) => {
                     if (r.results.length) {
                         oid = r.results[0].graphic.attributes.OBJECTID;
-                        selectExistingRoute(oid, activeView.type);
+                        selectExistingRoute(r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference);
                     }
                 });
         });
 
-        function selectExistingRoute (objectId, dimensions) {
-            const query = {
-                where: "OBJECTID = " + objectId,
-                outFields: ["*"],
-                returnGeometry: true,
-                returnZ: true,
-                maxAllowableOffset: 0
-            };
+        function selectExistingRoute (path, navReference) {
+            selectedFeatureTable(path, navReference);
+            // const query = {
+            //     where: "OBJECTID = " + objectId,
+            //     outFields: ["*"],
+            //     returnGeometry: true,
+            //     returnZ: true,
+            //     maxAllowableOffset: 0
+            // };
 
-            existingRoutesLyr.queryFeatures(query)
-                .then((r) => {
-                    console.log(r)
-                    selectedFeature = r.features[0];
+            // existingRoutesLyr.queryFeatures(query)
+            //     .then((r) => {
+            //         console.log(r)
+            //         selectedFeature = r.features[0];
 
-                    if (dimensions == "2d") {
-                        mapView
-                            .goTo(selectedFeature.geometry.extent.expand(2))
-                            .then(() => {
-                                $("#waypoint-list").css("display", "block");
+            //         if (dimensions == "2d") {
+            //             mapView
+            //                 .goTo(selectedFeature.geometry.extent.expand(2))
+            //                 .then(() => {
+            //                     $("#waypoint-list").css("display", "block");
 
-                                selectedFeatureTable(selectedFeature.geometry.paths[0], selectedFeature.attributes.navReference);
+            //                     selectedFeatureTable(selectedFeature.geometry.paths[0], selectedFeature.attributes.navReference);
 
-                                selectedFeatureProfile(selectedFeature.geometry.paths);
+            //                     selectedFeatureProfile(selectedFeature.geometry.paths);
 
-                                mapView.openPopup({
-                                    features: [selectedFeature]
-                                });
-                            })
-                            .catch((error) => {
-                                if (error.name != "AbortError") {
-                                    console.log(error);
-                                }
-                            });
-                    } else if (dimensions == "3d") {
-                        sceneView
-                            .goTo(selectedFeature.geometry.extent.expand(2))
-                            .then(() => {
-                                $("#waypoint-list").css("display", "block");
+            //                     mapView.openPopup({
+            //                         features: [selectedFeature]
+            //                     });
+            //                 })
+            //                 .catch((error) => {
+            //                     if (error.name != "AbortError") {
+            //                         console.log(error);
+            //                     }
+            //                 });
+            //         } else if (dimensions == "3d") {
+            //             sceneView
+            //                 .goTo(selectedFeature.geometry.extent.expand(2))
+            //                 .then(() => {
+            //                     $("#waypoint-list").css("display", "block");
 
-                                selectedFeatureTable(selectedFeature.geometry.paths);
+            //                     selectedFeatureTable(selectedFeature.geometry.paths);
 
-                                selectedFeatureProfile(selectedFeature.geometry.paths);
+            //                     selectedFeatureProfile(selectedFeature.geometry.paths);
 
-                                sceneView.openPopup({
-                                    features: [selectedFeature]
-                                });
-                            })
-                            .catch((error) => {
-                                if (error.name != "AbortError") {
-                                    console.log(error);
-                                }
-                            });
-                    }
-                });              
+            //                     sceneView.openPopup({
+            //                         features: [selectedFeature]
+            //                     });
+            //                 })
+            //                 .catch((error) => {
+            //                     if (error.name != "AbortError") {
+            //                         console.log(error);
+            //                     }
+            //                 });
+            //         }
+            //     });              
         }
 
         function selectedFeatureTable (vertices, navReference) {
