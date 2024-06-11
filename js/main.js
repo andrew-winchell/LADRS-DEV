@@ -1627,8 +1627,8 @@ require([
         const routeEditSketch = new Sketch({
             view: mapView,
             creationMode: "update",
+            layer: existingRoutesLyr,
             availableCreateTools: [],
-            state: "active",
             defaultUpdateOptions: {
                 tool: "reshape",
                 enableZ: true,
@@ -1643,6 +1643,7 @@ require([
                 duplicateButton: false
             }
         });
+        routeEditSketch.cancel()
 
         function editRouteAttributes(graphic) {
 
