@@ -1627,7 +1627,6 @@ require([
         const routeEditSketch = new Sketch({
             view: mapView,
             creationMode: "update",
-            layer: existingRoutesLyr,
             availableCreateTools: [],
             state: "active",
             defaultUpdateOptions: {
