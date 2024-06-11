@@ -1297,7 +1297,7 @@ require([
 
         sceneView.on("click", (e) => {
             const opts = {
-                include: uamLyr
+                include: existingRoutesLyr
             };
 
             sceneView.hitTest(e, opts)
