@@ -716,7 +716,8 @@ require([
                         route_name = results.features[0].attributes.route_name,
                         distance = results.features[0].attributes.distance,
                         depFac = results.features[0].attributes.departing_fac,
-                        arrFac = results.features[0].attributes.arriving_fac;
+                        arrFac = results.features[0].attributes.arriving_fac
+                        displayColor = results.features[0].attributes.display_color;
 
 
                     for (let feature of results.features) {
@@ -765,6 +766,11 @@ require([
                                     className: "esri-icon-edit"
                                 }
                             ]
+                        },
+                        symbol: {
+                            type: "simple-line",
+                            color: displayColor,
+                            width: "2px"
                         }
                     });
 
