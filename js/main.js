@@ -777,10 +777,10 @@ require([
                     let existingGraphic = isRouteDrawn(existingRoutesLyr, routeGraphic);
                     if (existingGraphic) {
                         existingRoutesLyr.remove(existingGraphic);
-                        createRouteBuffer(routeGraphic, false);
+                        createRouteBuffer(routeGraphic);
                     } else {
                         existingRoutesLyr.add(routeGraphic);
-                        createRouteBuffer(routeGraphic, true);
+                        createRouteBuffer(routeGraphic);
                     }
                 });
 
@@ -793,7 +793,7 @@ require([
             })
         }
 
-        function createRouteBuffer(routeGraphic, toDraw) {
+        function createRouteBuffer(routeGraphic) {
             
             const buffer = geometryEngine.buffer(routeGraphic.geometry, 0.3, "nautical-miles");
             
@@ -809,14 +809,20 @@ require([
                 },
                 attributes: routeGraphic.attributes
             });
-            console.log(bufferGraphic)
-            if (toDraw == true) {
-                routeBuffer.add(bufferGraphic)
-                console.log("add")
-            } else if (toDraw == false) {
-                routeBuffer.remove(bufferGraphic);
-                console.log("remove")
+
+            let existingBuffer = isBufferDrawn(routeBuffer, bufferGraphic);
+            if (existingBuffer) {
+                routeBuffer.remove(existingBuffer);
+            } else {
+                routeBuffer.add(bufferGraphic);
             }
+        }
+
+        function isBufferDrawn(routeBuffer, bufferGraphic) {
+            return routeBuffer.graphics.item.find(function(g) {
+                return JSON.stringify(g.attributes) == JSON.stringify(bufferGraphic.attributes) &&
+                JSON.stringify(g.geometry) == JSON.stringify(bufferGraphic.geometry);
+            })
         }
 
         function updateRouteRenderer(objectId, routeSelected) {
