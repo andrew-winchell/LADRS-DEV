@@ -1643,14 +1643,24 @@ require([
                 view: mapView,
                 layer: existingRoutesLyr,
                 creationMode: "update",
+                availableCreateTools: [],
                 //updateGraphics: [],
                 defaultUpdateOptions: {
                     tool: "reshape",
                     enableZ: true,
                     enableScaling: false,
-                    enableRotation: false
+                    enableRotation: false,
+                    toggleToolOnClick: false,
+                    reshapeOptions: {
+                        shapeOperation: "none"
+                    }
+                },
+                visibleElements: {
+                    duplicateButton: false
                 }
             });
+
+            $('calcite-action[title="Delete feature"]').css('display', 'none');
 
             mapView.ui.add(sketch, "top-right");
             // if (!editor.activeWorflow) {
