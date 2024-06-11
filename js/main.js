@@ -810,6 +810,8 @@ require([
                 attributes: routeGraphic.attributes
             });
 
+            console.log(bufferGraphic)
+
             let existingBuffer = isBufferDrawn(routeBuffer, bufferGraphic);
             if (existingBuffer) {
                 routeBuffer.remove(existingBuffer);
