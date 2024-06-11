@@ -780,6 +780,7 @@ require([
                         existingRoutesLyr.remove(existingGraphic);
                     } else {
                         existingRoutesLyr.add(routeGraphic);
+                        createRouteBuffer(routeGraphic);
                     }
                 });
 
@@ -792,8 +793,8 @@ require([
             })
         }
 
-        function createRouteBuffer() {
-
+        function createRouteBuffer(routeGraphic) {
+            console.log(routeGraphic);
         }
 
         function updateRouteRenderer(objectId, routeSelected) {
