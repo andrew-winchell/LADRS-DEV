@@ -1670,31 +1670,36 @@ require([
         });
 
         function editRouteAttributes () {
-            if (!editor.activeWorflow) {
-                mapView.popup.visible = false;
+            const sketch = new Sketch({
+                view: mapView,
+                layer: existingRoutesLyr,
+                creationMode: "update"
+            });
+            // if (!editor.activeWorflow) {
+            //     mapView.popup.visible = false;
 
-                editor.startUpdateWorkflowAtFeatureEdit(
-                    mapView.popup.selectedFeature
-                );
+            //     editor.startUpdateWorkflowAtFeatureEdit(
+            //         mapView.popup.selectedFeature
+            //     );
 
-                mapView.ui.add(editor, "bottom-right");
-            }
+            //     mapView.ui.add(editor, "bottom-right");
+            // }
 
-            reactiveUtils.when(
-                () => editor.viewModel.state === "ready",
-                () => {
-                    mapView.ui.remove(editor);
-                    mapView.popup.open(
-                        {
-                            features: [selectedFeature],
-                            shouldFocus: true
-                        }
-                    );
-                    $("#save-vertices").css("display", "none");
-                }
-            );
+            // reactiveUtils.when(
+            //     () => editor.viewModel.state === "ready",
+            //     () => {
+            //         mapView.ui.remove(editor);
+            //         mapView.popup.open(
+            //             {
+            //                 features: [selectedFeature],
+            //                 shouldFocus: true
+            //             }
+            //         );
+            //         $("#save-vertices").css("display", "none");
+            //     }
+            // );
 
-            console.log(mapView.popup.selectedFeature);
+            // console.log(mapView.popup.selectedFeature);
         }
 
         // Editing in 3D
