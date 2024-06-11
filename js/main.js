@@ -1436,31 +1436,11 @@ require([
             () => mapView.popup,
             "trigger-action",
             (e) => {
-                
-                const routeEditSketch = new Sketch({
-                    view: mapView,
-                    layer: existingRoutesLyr,
-                    availableCreateTools: [],
-                    creationMode: "update"
-                });
-
                 console.log(e);
                 if (e.action.id === "edit-attributes") {
                     $("#save-vertices").css("display", "block");
-                    routeEditSketch.cancel();
-                    routeEditSketch.update([mapView.popup.selectedFeature], {
-                        tool: "reshape",
-                        enableZ: true,
-                        enableScaling: false,
-                        enableRotation: false,
-                        toggleToolOnClick: false,
-                        reshapeOptions: {
-                            shapeOperation: "none"
-                        }
-                    });
-
                     console.log(mapView.popup.selectedFeature);
-                    //editRouteAttributes(mapView.popup.selectedFeature);
+                    editRouteAttributes(mapView.popup.selectedFeature);
                 }
             }
         );
@@ -1646,6 +1626,7 @@ require([
             const sketch = new Sketch({
                 view: mapView,
                 creationMode: "update",
+                layer: existingRoutesLyr,
                 availableCreateTools: [],
                 state: "active",
                 defaultUpdateOptions: {
@@ -1663,9 +1644,17 @@ require([
                 }
             });
 
-            mapView.ui.add(sketch, "top-right");
+            sketch.update([graphic], {
+                tool: "reshape",
+                enableZ: true,
+                enableScaling: false,
+                enableRotation: false,
+                toggleToolOnClick: false,
+                reshapeOptions: {
+                    shapeOperation: "none"
+                }
+            });
 
-            sketch.update([graphic])
             // if (!editor.activeWorflow) {
             //     mapView.popup.visible = false;
 
