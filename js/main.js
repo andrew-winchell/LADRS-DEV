@@ -711,9 +711,13 @@ require([
 
             uamLyr.queryFeatures(query)
                 .then((results) => {
-                    let paths = [];
-                    let navIds = [];
-                    let route_name = results.features[0].attributes.route_name;
+                    let paths = [],
+                        navIds = [],
+                        route_name = results.features[0].attributes.route_name,
+                        distance = results.features[0].distance,
+                        depFac = results.features[0].departing_fac,
+                        arrFac = results.features[0].arriving_fac;
+
 
                     for (let feature of results.features) {
                         paths.push([feature.geometry.x, feature.geometry.y, feature.geometry.z]);
@@ -726,11 +730,26 @@ require([
                         spatialReference: mapView.spatialReference
                     });
 
+                    let popupText = `<able>
+                                        <tr>
+                                            <th>Route Name</th>
+                                            <td>${route_name}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Departing From</th>
+                                            <td>${depFac}</td>
+                                        </tr>
+                                    </table>`;
+
                     let routeGraphic = new Graphic({
                         geometry: route,
                         attributes: {
                             route_name: route_name,
                             navReference: navIds
+                        },
+                        popupTemplate: {
+                            title: route_name,
+                            content: [popupText]
                         }
                     });
 
@@ -1277,6 +1296,8 @@ require([
         function selectExistingRoute (graphic, path, navReference) {
             console.log(graphic, path, navReference);
             selectedFeatureTable(path, navReference);
+
+            $("#waypoint-list").css("display", "block");
 
             mapView.openPopup({
                 features: [graphic]
