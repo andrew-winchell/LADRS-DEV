@@ -730,7 +730,7 @@ require([
                         spatialReference: mapView.spatialReference
                     });
 
-                    let popupText = `<able>
+                    let popupText = `<table>
                                         <tr>
                                             <th>Route Name</th>
                                             <td>${route_name}</td>
@@ -749,7 +749,12 @@ require([
                         },
                         popupTemplate: {
                             title: route_name,
-                            content: [popupText]
+                            content: [
+                                {
+                                    type: "text",
+                                    popupText
+                                }
+                            ]
                         }
                     });
 
