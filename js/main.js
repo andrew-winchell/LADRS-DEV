@@ -1622,29 +1622,28 @@ require([
                 });
         });
 
-        let routeEditSketch;
+        let routeEditSketch = new Sketch({
+            view: mapView,
+            creationMode: "update",
+            availableCreateTools: [],
+            defaultUpdateOptions: {
+                tool: "reshape",
+                enableZ: true,
+                enableScaling: false,
+                enableRotation: false,
+                toggleToolOnClick: false,
+                reshapeOptions: {
+                    shapeOperation: "none"
+                }
+            },
+            visibleElements: {
+                duplicateButton: false
+            }
+        });
 
         function editRouteAttributes(graphic) {
 
-            routeEditSketch = new Sketch({
-                view: mapView,
-                creationMode: "update",
-                layer: existingRoutesLyr,
-                availableCreateTools: [],
-                defaultUpdateOptions: {
-                    tool: "reshape",
-                    enableZ: true,
-                    enableScaling: false,
-                    enableRotation: false,
-                    toggleToolOnClick: false,
-                    reshapeOptions: {
-                        shapeOperation: "none"
-                    }
-                },
-                visibleElements: {
-                    duplicateButton: false
-                }
-            });
+            routeEditSketch.layer = existingRoutesLyr;
 
             routeEditSketch.update([graphic], {
                 tool: "reshape",
