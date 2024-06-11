@@ -739,6 +739,14 @@ require([
                                             <td>Departing From</th>
                                             <td>{depFac}</td>
                                         </tr>
+                                        <tr>
+                                            <td>Arriving At</th>
+                                            <td>{arrFac}</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Flight Length</th>
+                                            <td>${parseFloat("{distance}").toFixed(2)} nm</td>
+                                        </tr>
                                     </table>`;
 
                     let routeGraphic = new Graphic({
