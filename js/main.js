@@ -1439,8 +1439,20 @@ require([
                 console.log(e);
                 if (e.action.id === "edit-attributes") {
                     $("#save-vertices").css("display", "block");
+                    routeEditSketch.cancel();
+                    routeEditSketch.update([mapView.popup.selectedFeature], {
+                        tool: "reshape",
+                        enableZ: true,
+                        enableScaling: false,
+                        enableRotation: false,
+                        toggleToolOnClick: false,
+                        reshapeOptions: {
+                            shapeOperation: "none"
+                        }
+                    });
+
                     console.log(mapView.popup.selectedFeature);
-                    editRouteAttributes(mapView.popup.selectedFeature);
+                    //editRouteAttributes(mapView.popup.selectedFeature);
                 }
             }
         );
@@ -1622,13 +1634,18 @@ require([
                 });
         });
 
+        const routeEditSketch = new Sketch({
+            view: mapView,
+            layer: existingRoutesLyr,
+            availableCreateTools: [],
+            creationMode: "update"
+        });
+        
         function editRouteAttributes(graphic) {
             const sketch = new Sketch({
                 view: mapView,
-                layer: existingRoutesLyr,
                 creationMode: "update",
                 availableCreateTools: [],
-                updateGraphics: [graphic],
                 state: "active",
                 defaultUpdateOptions: {
                     tool: "reshape",
@@ -1645,9 +1662,9 @@ require([
                 }
             });
 
-            $('calcite-action[title="Delete feature"]').css('display', 'none');
-
             mapView.ui.add(sketch, "top-right");
+
+            sketch.update([graphic])
             // if (!editor.activeWorflow) {
             //     mapView.popup.visible = false;
 
