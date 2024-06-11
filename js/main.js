@@ -1337,14 +1337,11 @@ require([
         }
 
         function selectedFeatureTable (vertices, navReference) {
-            console.log(typeof navReference);
             $("#waypoint-table tbody tr").remove();
-            let navIds = navReference.split(",");
 
-            console.log(vertices);
             for (let i=0; i<vertices.length; i++) {
                 let v = vertices[i];
-                let n = navIds[i];
+                let n = navReference[i];
                 console.log(v,n)
 
                 let nextRow = $("#waypoint-table tbody")[0].insertRow(-1);
