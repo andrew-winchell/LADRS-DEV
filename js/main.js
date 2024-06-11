@@ -733,19 +733,19 @@ require([
                     let popupText = `<table>
                                         <tr>
                                             <td>Route Name</th>
-                                            <td>{route_name}</td>
+                                            <td>${route_name}</td>
                                         </tr>
                                         <tr>
                                             <td>Departing From</th>
-                                            <td>{depFac}</td>
+                                            <td>${depFac}</td>
                                         </tr>
                                         <tr>
                                             <td>Arriving At</th>
-                                            <td>{arrFac}</td>
+                                            <td>${arrFac}</td>
                                         </tr>
                                         <tr>
                                             <td>Flight Length</th>
-                                            <td>${parseFloat("{distance}").toFixed(2)} nm</td>
+                                            <td>${distance} nm</td>
                                         </tr>
                                     </table>`;
 
