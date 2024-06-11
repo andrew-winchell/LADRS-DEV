@@ -792,7 +792,11 @@ require([
             })
         }
 
-        function updateRouteRenderer (objectId, routeSelected) {
+        function createRouteBuffer() {
+
+        }
+
+        function updateRouteRenderer(objectId, routeSelected) {
             let routeColor, geom, routeBufferName;
 
             // Query routes for matching OID
@@ -932,7 +936,7 @@ require([
                     .then((elevation) => {
                         let query = {
                             geometry: graphic,
-                            distance: 100,
+                            distance: 200,
                             units: "feet",
                             spatialRelationship: "intersects",
                             outFields: ["*"],
