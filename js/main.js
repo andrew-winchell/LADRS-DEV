@@ -1439,7 +1439,7 @@ require([
                 console.log(e);
                 if (e.action.id === "edit-attributes") {
                     $("#save-vertices").css("display", "block");
-                    
+                    console.log(mapView.popup.selectedFeature);
                     editRouteAttributes();
                 }
             }
