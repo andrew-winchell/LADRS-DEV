@@ -1389,6 +1389,8 @@ require([
                     z: v[2]
                 });
 
+                console.log(point)
+
                 let nextRow = $("#waypoint-table tbody")[0].insertRow(-1);
                 let nextVert = nextRow.insertCell(0);
                 let nextX = nextRow.insertCell(1);
