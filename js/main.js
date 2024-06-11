@@ -732,12 +732,12 @@ require([
 
                     let popupText = `<table>
                                         <tr>
-                                            <th>Route Name</th>
-                                            <td>${route_name}</td>
+                                            <td>Route Name</th>
+                                            <td>{route_name}</td>
                                         </tr>
                                         <tr>
-                                            <th>Departing From</th>
-                                            <td>${depFac}</td>
+                                            <td>Departing From</th>
+                                            <td>{depFac}</td>
                                         </tr>
                                     </table>`;
 
