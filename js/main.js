@@ -936,7 +936,7 @@ require([
                     .then((elevation) => {
                         let query = {
                             geometry: graphic,
-                            distance: 200,
+                            distance: 100,
                             units: "feet",
                             spatialRelationship: "intersects",
                             outFields: ["*"],
@@ -946,7 +946,8 @@ require([
                         let promises = [
                             fixesLyr.queryFeatures(query),
                             navaidsLyr.queryFeatures(query),
-                            airportsLyr.queryFeatures(query)
+                            airportsLyr.queryFeatures(query),
+                            vertiportsLyr.queryFeatures(query)
                         ];
 
                         Promise.all(promises)
@@ -954,6 +955,7 @@ require([
                                 let fixResults = results[0];
                                 let navResults = results[1];
                                 let aptResults = results[2];
+                                let vrtResults = results[3];
 
                                 let vert_id = "";
 
@@ -963,6 +965,8 @@ require([
                                     vert_id = navResults.features[0].attributes.IDENT;
                                 } else if (aptResults.features.length > 0) {
                                     vert_id = aptResults.features[0].attributes.IDENT;
+                                } else if (vrtResults.features.length > 0) {
+                                    vert_id = vrtResults.features[0].attributes.Name;
                                 }
 
                                 let point = [e.toolEventInfo.added[0][0], e.toolEventInfo.added[0][1], elevation.geometry.z, vert_id];
