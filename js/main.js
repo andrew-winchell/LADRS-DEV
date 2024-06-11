@@ -1644,9 +1644,10 @@ require([
         routeEditSketch.on("update", (event) => {
             if (event.state === 'active') {
                 console.log(event.graphics);
+                selectedFeatureTable(event.graphics[0].geometry.paths[0], event.graphics[0].attributes.navReference);
             } else if (event.state === 'complete') {
                 console.log(event.graphics[0]);
-                selectedFeatureTable(event.graphics[0].geometry.paths[0], event.graphics[0].attributes.navReference)
+                selectedFeatureTable(event.graphics[0].geometry.paths[0], event.graphics[0].attributes.navReference);
             }
         })
 
