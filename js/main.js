@@ -740,12 +740,7 @@ require([
                         },
                         popupTemplate: {
                             title: route_name,
-                            content: [
-                                {
-                                    type: "text",
-                                    popupText
-                                }
-                            ]
+                            content: popupText
                         }
                     });
 
