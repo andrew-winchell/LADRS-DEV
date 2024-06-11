@@ -1639,9 +1639,9 @@ require([
                         shapeOperation: "none"
                     }
                 },
-                visibleElements: {
-                    duplicateButton: false
-                }
+                // visibleElements: {
+                //     duplicateButton: false
+                // }
             });
 
             sketch.update([graphic], {
