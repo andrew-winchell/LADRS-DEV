@@ -1663,7 +1663,7 @@ require([
             if (results.length > 0) {
                 // Check if the clicked graphic is part of the editable layer
                 var graphic = results.filter(function(result) {
-                return result.graphic.layer === graphicsLayer;
+                return result.graphic.layer === existingRoutesLyr;
                 })[0]?.graphic;
 
                 if (graphic) {
