@@ -1363,10 +1363,12 @@ require([
             $("#waypoint-list").css("display", "block");
 
             if (dimensions == "2D") {
+                routeEditSketch.cancel();
                 mapView.openPopup({
                     features: [graphic]
                 });
             } else if (dimensions == "3D") {
+                routeEditSketch.cancel();
                 sceneView.openPopup({
                     features: [graphic]
                 });
@@ -1622,29 +1624,30 @@ require([
                 });
         });
 
-        function editRouteAttributes(graphic) {
-            const sketch = new Sketch({
-                view: mapView,
-                creationMode: "update",
-                layer: existingRoutesLyr,
-                availableCreateTools: [],
-                state: "active",
-                defaultUpdateOptions: {
-                    tool: "reshape",
-                    enableZ: true,
-                    enableScaling: false,
-                    enableRotation: false,
-                    toggleToolOnClick: false,
-                    reshapeOptions: {
-                        shapeOperation: "none"
-                    }
-                },
-                // visibleElements: {
-                //     duplicateButton: false
-                // }
-            });
+        const routeEditSketch = new Sketch({
+            view: mapView,
+            creationMode: "update",
+            layer: existingRoutesLyr,
+            availableCreateTools: [],
+            state: "active",
+            defaultUpdateOptions: {
+                tool: "reshape",
+                enableZ: true,
+                enableScaling: false,
+                enableRotation: false,
+                toggleToolOnClick: false,
+                reshapeOptions: {
+                    shapeOperation: "none"
+                }
+            },
+            visibleElements: {
+                duplicateButton: false
+            }
+        });
 
-            sketch.update([graphic], {
+        function editRouteAttributes(graphic) {
+
+            routeEditSketch.update([graphic], {
                 tool: "reshape",
                 enableZ: true,
                 enableScaling: false,
