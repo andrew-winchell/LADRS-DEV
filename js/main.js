@@ -730,16 +730,7 @@ require([
                         spatialReference: mapView.spatialReference
                     });
 
-                    let popupText = `<table>
-                                        <tr>
-                                            <td>Route Name</th>
-                                            <td>{route_name}</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Departing From</th>
-                                            <td>{depFac}</td>
-                                        </tr>
-                                    </table>`;
+                    let popupText = `test`;
 
                     let routeGraphic = new Graphic({
                         geometry: route,
