@@ -1645,6 +1645,7 @@ require([
                 creationMode: "update",
                 availableCreateTools: [],
                 //updateGraphics: [],
+                state: "active",
                 defaultUpdateOptions: {
                     tool: "reshape",
                     enableZ: true,
