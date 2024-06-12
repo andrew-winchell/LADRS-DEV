@@ -1629,7 +1629,26 @@ require([
                 //console.log(event.graphics[0]);
                 //selectedFeatureTable(event.graphics[0].geometry.paths[0], event.graphics[0].attributes.navReference);
             }
-        })
+        });        
+
+        let routeEditSketch = new Sketch({
+            view: mapView,
+            creationMode: "update",
+            availableCreateTools: [],
+            defaultUpdateOptions: {
+                tool: "reshape",
+                enableZ: true,
+                enableScaling: false,
+                enableRotation: false,
+                toggleToolOnClick: false,
+                reshapeOptions: {
+                    shapeOperation: "none"
+                }
+            },
+            visibleElements: {
+                duplicateButton: false
+            }
+        });
 
         function deactivateSketch() {
             console.log("deactivate")
@@ -1671,25 +1690,6 @@ require([
         });
 
         function editRouteAttributes(graphic) {
-
-            let routeEditSketch = new Sketch({
-                view: mapView,
-                creationMode: "update",
-                availableCreateTools: [],
-                defaultUpdateOptions: {
-                    tool: "reshape",
-                    enableZ: true,
-                    enableScaling: false,
-                    enableRotation: false,
-                    toggleToolOnClick: false,
-                    reshapeOptions: {
-                        shapeOperation: "none"
-                    }
-                },
-                visibleElements: {
-                    duplicateButton: false
-                }
-            });
             
             routeEditSketch.layer = existingRoutesLyr;
 
