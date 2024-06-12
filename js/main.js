@@ -1691,7 +1691,7 @@ require([
         });
 
         function editRouteAttributes(graphic) {
-            let editableGraphic = graphic.clone();
+            let editableGraphic = new Graphic(graphic);
             routeEditGraphicLyr.add(editableGraphic);
             
             routeEditSketch.layer = routeEditGraphicLyr;
