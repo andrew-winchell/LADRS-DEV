@@ -431,7 +431,8 @@ define([
 
     const routeEditGraphicLyr = new GraphicsLayer({
         title: "Editable Route",
-        graphics: []
+        graphics: [],
+        listMode: "hide"
     });
 
     const map = new Map({
@@ -444,8 +445,9 @@ define([
             airportsLyr,
             classAirspaceLyr,
             vertiportsLyr,
-            routeBuffer,
-            existingRoutesLyr
+            routeBufferLyr,
+            existingRoutesLyr,
+            routeEditGraphicLyr
         ]
     });
 
