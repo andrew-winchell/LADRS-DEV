@@ -424,8 +424,13 @@ define([
         graphics: []
     });
 
-    const routeBuffer = new GraphicsLayer({
+    const routeBufferLyr = new GraphicsLayer({
         title: "Route Protection - 0.6nm",
+        graphics: []
+    });
+
+    const routeEditGraphicLyr = new GraphicsLayer({
+        title: "Editable Route",
         graphics: []
     });
 
@@ -459,7 +464,8 @@ define([
         graphicsLayers: {
             lineGraphicsLyr: lineGraphicsLyr,
             pointGraphicsLyr: pointGraphicsLyr,
-            routeBuffer: routeBuffer
+            routeBufferLyr: routeBufferLyr,
+            routeEditGraphicLyr: routeEditGraphicLyr
         }
     };
     
