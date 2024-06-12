@@ -1382,9 +1382,9 @@ require([
         function selectedFeatureForm(attributes) {
             console.log(attributes)
             $("#route-name").val(attributes.route_name);
-            $("#depart-fac")[0].value = attributes.departing_fac;
-            $("#arrive-fac")[0].value = attributes.arriving_fac;
-            $("#display-color")[0].value = attributes.display_color;
+            $("#depart-fac").val(attributes.departing_fac);
+            $("#arrive-fac").val(attributes.arriving_fac);
+            $("#display-color").val(attributes.display_color);
         }
 
         function selectedFeatureTable (vertices, navReference) {
