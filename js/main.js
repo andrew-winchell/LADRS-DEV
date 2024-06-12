@@ -1662,13 +1662,13 @@ require([
         // Listen for map view click events
         mapView.on("click", function(event) {
             mapView.hitTest(event).then(function(response) {
-                console.log(response.results);
                 var results = response.results;
                 if (results.length > 0) {
                     // Check if the clicked graphic is part of the editable layer
                     var graphic = results.filter(function(result) {
                         return result.graphic.layer === routeEditGraphicLyr;
                     })[0]?.graphic;
+                    console.log(graphic);
 
                     if (graphic) {
                         // If the clicked graphic is different from the active graphic, deactivate the Sketch widget
