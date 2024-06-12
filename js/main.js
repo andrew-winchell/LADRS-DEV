@@ -1663,6 +1663,7 @@ require([
         mapView.on("click", (event) => {
             mapView.hitTest(event).then((response) => {
                 let results = response.results;
+                console.log(results);
                 if (results.length > 0) {
                     // Check if the clicked graphic is part of the editable layer
                     var graphic = results.filter((result) => result.graphic.layer === routeEditGraphicLyr);
