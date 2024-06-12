@@ -1652,7 +1652,7 @@ require([
 
         function deactivateSketch() {
             console.log("deactivate")
-            routeEditSketch.layers = [];
+            routeEditSketch.layer = [];
             // routeEditSketch.cancel();
             // routeEditSketch.activeTool = null;
             mapView.popup.close();
