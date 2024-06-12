@@ -1691,12 +1691,12 @@ require([
         });
 
         function editRouteAttributes(graphic) {
-            let editableGraphic = new Graphic(graphic);
+            let editableGraphic = graphic.clone();
             routeEditGraphicLyr.add(editableGraphic);
             
             routeEditSketch.layer = routeEditGraphicLyr;
 
-            routeEditSketch.update([graphic], {
+            routeEditSketch.update([editableGraphic], {
                 tool: "reshape",
                 enableZ: true,
                 enableScaling: false,
