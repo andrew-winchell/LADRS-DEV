@@ -1644,10 +1644,10 @@ require([
         routeEditSketch.on("update", (e) => {
             if (e.state === 'active') {
                 //console.log(event.graphics);
-                //selectedFeatureTable(e.graphics[0].geometry.paths[0], e.graphics[0].attributes.navReference);
+                selectedFeatureTable(e.graphics[0].geometry.paths[0], e.graphics[0].attributes.navReference);
             } else if (e.state === 'complete') {
                 //console.log(event.graphics[0]);
-                //selectedFeatureTable(e.graphics[0].geometry.paths[0], e.graphics[0].attributes.navReference);
+                selectedFeatureTable(e.graphics[0].geometry.paths[0], e.graphics[0].attributes.navReference);
             }
         });
 
@@ -1660,7 +1660,6 @@ require([
 
         // Listen for map view click events
         mapView.on("click", (e) => {
-            console.log(mapView.popup.selectedFeature);
             let opts = {
                 include: [
                     airportsLyr,
