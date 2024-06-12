@@ -52,6 +52,7 @@ html, body, #view-div, #inset-div {
 #waypoint-list {
   display: none;
   border: 1px solid black;
+  overflow-x: hidden;
 }
 
 #search-div {
