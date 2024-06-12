@@ -1659,6 +1659,8 @@ require([
         // Listen for map view click events
         mapView.on("click", function(event) {
             mapView.hitTest(event).then(function(response) {
+                console.log(response.results);
+                console.log(routeEditSketch.updateGraphics)
                 var results = response.results;
                 if (results.length > 0) {
                     // Check if the clicked graphic is part of the editable layer
