@@ -45,7 +45,8 @@ require([
 
         const lineGraphicsLyr = layersModule.graphicsLayers.lineGraphicsLyr;
         const pointGraphicsLyr = layersModule.graphicsLayers.pointGraphicsLyr;
-        const routeBuffer = layersModule.graphicsLayers.routeBuffer;
+        const routeBufferLyr = layersModule.graphicsLayers.routeBufferLyr;
+        const routeEditGraphicLyr = layersModule.graphicsLayers.routeEditGraphicLyr;
 
         // Map Configuration Module
         const mapView = mapConfiguration.mapView;
@@ -811,16 +812,16 @@ require([
 
             console.log(bufferGraphic)
 
-            let existingBuffer = isBufferDrawn(routeBuffer, bufferGraphic);
+            let existingBuffer = isBufferDrawn(routeBufferLyr, bufferGraphic);
             if (existingBuffer) {
-                routeBuffer.remove(existingBuffer);
+                routeBufferLyr.remove(existingBuffer);
             } else {
-                routeBuffer.add(bufferGraphic);
+                routeBufferLyr.add(bufferGraphic);
             }
         }
 
-        function isBufferDrawn(routeBuffer, bufferGraphic) {
-            return routeBuffer.graphics.items.find(function(g) {
+        function isBufferDrawn(routeBufferLyr, bufferGraphic) {
+            return routeBufferLyr.graphics.items.find(function(g) {
                 return JSON.stringify(g.attributes) == JSON.stringify(bufferGraphic.attributes) &&
                 JSON.stringify(g.geometry) == JSON.stringify(bufferGraphic.geometry);
             })
@@ -858,7 +859,7 @@ require([
 
                     // Create a 0.6nm protection buffer around the selected route
                     const buffer = geometryEngine.buffer(geom, 0.3, "nautical-miles");
-                    routeBuffer.add(
+                    routeBufferLyr.add(
                         new Graphic({
                             geometry: buffer,
                             symbol: {
@@ -879,10 +880,10 @@ require([
                     existingRoutesLyr.renderer.removeUniqueValueInfo(objectId);
 
                     // Find the graphic for the route that was deslected and remove the corresponding buffer
-                    let removeGraphic = routeBuffer.graphics.find((g) => {
+                    let removeGraphic = routeBufferLyr.graphics.find((g) => {
                         return g.attributes.route === objectId;
                     });
-                    routeBuffer.remove(removeGraphic);
+                    routeBufferLyr.remove(removeGraphic);
                 }
             });
         }
@@ -1297,7 +1298,7 @@ require([
 
                     pointSketchViewModel.cancel();
 
-                    routeBuffer.removeAll();
+                    routeBufferLyr.removeAll();
                 });
             */
         });
@@ -1525,10 +1526,10 @@ require([
                 }, 1000);
 
                 // Find and remove the buffer graphic for the route that was deleted
-                let removeGraphic = routeBuffer.graphics.find((g) => {
+                let removeGraphic = routeBufferLyr.graphics.find((g) => {
                     return g.attributes.route === e.deletedFeatures[0].objectId;
                 });
-                routeBuffer.remove(removeGraphic);
+                routeBufferLyr.remove(removeGraphic);
             }
         });
 
@@ -1651,6 +1652,7 @@ require([
         });
 
         function deactivateSketch() {
+            routeEditGraphicLyr.removeAll();
             console.log("deactivate")
             routeEditSketch.layer = [];
             mapView.popup.close();
@@ -1665,7 +1667,7 @@ require([
                 if (results.length > 0) {
                     // Check if the clicked graphic is part of the editable layer
                     var graphic = results.filter(function(result) {
-                        return result.graphic.layer === existingRoutesLyr;
+                        return result.graphic.layer === routeEditGraphicLyr;
                     })[0]?.graphic;
 
                     if (graphic) {
@@ -1689,8 +1691,9 @@ require([
         });
 
         function editRouteAttributes(graphic) {
+            routeEditGraphicLyr.add(graphic);
             
-            routeEditSketch.layer = existingRoutesLyr;
+            routeEditSketch.layer = routeEditGraphicLyr;
 
             routeEditSketch.update([graphic], {
                 tool: "reshape",
