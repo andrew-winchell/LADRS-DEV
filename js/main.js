@@ -1438,7 +1438,6 @@ require([
             () => mapView.popup,
             "trigger-action",
             (e) => {
-                console.log(e);
                 if (e.action.id === "edit-attributes") {
                     $("#save-vertices").css("display", "block");
                     editRouteAttributes(mapView.popup.selectedFeature);
@@ -1642,13 +1641,13 @@ require([
             }
         });
 
-        routeEditSketch.on("update", (event) => {
-            if (event.state === 'active') {
+        routeEditSketch.on("update", (e) => {
+            if (e.state === 'active') {
                 //console.log(event.graphics);
-                //selectedFeatureTable(event.graphics[0].geometry.paths[0], event.graphics[0].attributes.navReference);
-            } else if (event.state === 'complete') {
+                //selectedFeatureTable(e.graphics[0].geometry.paths[0], e.graphics[0].attributes.navReference);
+            } else if (e.state === 'complete') {
                 //console.log(event.graphics[0]);
-                //selectedFeatureTable(event.graphics[0].geometry.paths[0], event.graphics[0].attributes.navReference);
+                //selectedFeatureTable(e.graphics[0].geometry.paths[0], e.graphics[0].attributes.navReference);
             }
         });
 
@@ -1660,7 +1659,8 @@ require([
         }
 
         // Listen for map view click events
-        mapView.on("click", (event) => {
+        mapView.on("click", (e) => {
+            console.log(mapView.popup.selectedFeature);
             let opts = {
                 include: [
                     airportsLyr,
@@ -1677,8 +1677,8 @@ require([
                 ]
             };
 
-            mapView.hitTest(event, opts).then((response) => {
-                let results = response.results;
+            mapView.hitTest(e, opts).then((r) => {
+                let results = r.results;
                 if (results.length > 0) {;
                     deactivateSketch();
                 }
