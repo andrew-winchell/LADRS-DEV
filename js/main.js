@@ -1699,6 +1699,7 @@ require([
         function editRouteAttributes(graphic) {
             mapView.popup.close();
             
+            $("#display-color-button").removeAttr("disabled");
             $("#edit-route-name").removeAttr("read-only");
             $("#depart-fac").removeAttr("read-only");
             $("#arrive-fac").removeAttr("read-only");
