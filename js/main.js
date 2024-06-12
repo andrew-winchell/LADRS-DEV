@@ -1404,6 +1404,7 @@ require([
                 nextZ.innerHTML = (v[2] * 3.281).toFixed(0);
                 nextZ.setAttribute("contentEditable", "true");
                 nextNav.innerHTML = n;
+                nextNav.setAttribute("contentEditable", "true");
             }
         }
 
