@@ -754,7 +754,10 @@ require([
                         geometry: route,
                         attributes: {
                             route_name: route_name,
-                            navReference: navIds
+                            departing_fac: depFac,
+                            arriving_fac: arrFac,
+                            navReference: navIds,
+                            display_color: displayColor
                         },
                         popupTemplate: {
                             title: route_name,
@@ -1357,8 +1360,7 @@ require([
         });
 
         function selectExistingRoute (graphic, path, navReference, dimensions) {
-            console.log(graphic);
-            selectedFeatureForm();
+            selectedFeatureForm(graphic.attributes);
             selectedFeatureTable(path, navReference);
             selectedFeatureProfile(path);
 
@@ -1377,8 +1379,11 @@ require([
             }         
         }
 
-        function selectedFeatureForm() {
-            console.log("form")
+        function selectedFeatureForm(attributes) {
+            $("#route-name")[0].value = attributes[0];
+            $("#depart-fac")[0].value = attributes[1];
+            $("#arrive-fac")[0].value = attributes[2];
+            $("#display-color")[0].value = attributes[4];
         }
 
         function selectedFeatureTable (vertices, navReference) {
