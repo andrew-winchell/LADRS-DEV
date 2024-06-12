@@ -1338,7 +1338,6 @@ require([
             mapView.hitTest(e, opts)
                 .then((r) => {
                     if (r.results.length) {
-                        $("#right-panel-heading").css("display", "none");
                         selectExistingRoute(r.results[0].graphic, r.results[0].graphic.geometry.paths[0], r.results[0].graphic.attributes.navReference, "2D");
                     }
                 });
@@ -1358,9 +1357,13 @@ require([
         });
 
         function selectExistingRoute (graphic, path, navReference, dimensions) {
+            console.log(graphic);
+            selectedFeatureForm();
             selectedFeatureTable(path, navReference);
             selectedFeatureProfile(path);
 
+            $("#right-panel-heading").css("display", "none");
+            $("#edit-form").css("display", "block");
             $("#waypoint-list").css("display", "block");
 
             if (dimensions == "2D") {
@@ -1372,6 +1375,10 @@ require([
                     features: [graphic]
                 });
             }         
+        }
+
+        function selectedFeatureForm() {
+            console.log("form")
         }
 
         function selectedFeatureTable (vertices, navReference) {
