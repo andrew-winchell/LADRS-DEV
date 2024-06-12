@@ -1661,8 +1661,6 @@ require([
         // Listen for map view click events
         mapView.on("click", function(event) {
             mapView.hitTest(event).then(function(response) {
-                console.log(response.results);
-                console.log(routeEditSketch.updateGraphics)
                 var results = response.results;
                 if (results.length > 0) {
                     // Check if the clicked graphic is part of the editable layer
@@ -1679,13 +1677,7 @@ require([
                                 features: [graphic]
                             });
                         }
-                    } else {
-                        // If clicked outside of any graphic, deactivate the Sketch widget and close the popup
-                        deactivateSketch();
                     }
-                } else {
-                    // If no graphic was clicked, deactivate the Sketch widget and close the popup
-                    deactivateSketch();
                 }
             });
         });
