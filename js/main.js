@@ -1660,14 +1660,14 @@ require([
         }
 
         // Listen for map view click events
-        mapView.on("click", function(event) {
-            mapView.hitTest(event).then(function(response) {
-                var results = response.results;
+        mapView.on("click", (event) => {
+            mapView.hitTest(event).then((response) => {
+                let results = response.results;
                 if (results.length > 0) {
                     // Check if the clicked graphic is part of the editable layer
-                    var graphic = results.filter(function(result) {
+                    var graphic = results.filter((result) => {
                         return result.graphic.layer === routeEditGraphicLyr;
-                    })[0]?.graphic;
+                    })
                     console.log(graphic);
 
                     if (graphic) {
