@@ -1653,40 +1653,37 @@ require([
         function deactivateSketch() {
             console.log("deactivate")
             routeEditSketch.layer = [];
-            // routeEditSketch.cancel();
-            // routeEditSketch.activeTool = null;
             mapView.popup.close();
         }
 
         // Listen for map view click events
         mapView.on("click", function(event) {
-            deactivateSketch();
-            // mapView.hitTest(event).then(function(response) {
-            //     var results = response.results;
-            //     if (results.length > 0) {
-            //         // Check if the clicked graphic is part of the editable layer
-            //         var graphic = results.filter(function(result) {
-            //             return result.graphic.layer === existingRoutesLyr;
-            //         })[0]?.graphic;
+            mapView.hitTest(event).then(function(response) {
+                var results = response.results;
+                if (results.length > 0) {
+                    // Check if the clicked graphic is part of the editable layer
+                    var graphic = results.filter(function(result) {
+                        return result.graphic.layer === existingRoutesLyr;
+                    })[0]?.graphic;
 
-            //         if (graphic) {
-            //             // If the clicked graphic is different from the active graphic, deactivate the Sketch widget
-            //             if (!routeEditSketch.updateGraphics.includes(graphic)) {
-            //                 deactivateSketch();
-            //                 mapView.popup.open({
-            //                     location: event.mapPoint,
-            //                     features: [graphic]
-            //                 });
-            //             }
-            //         } else {
-            //             // If clicked outside of any graphic, deactivate the Sketch widget and close the popup
-            //             deactivateSketch();
-            //         }
-            //     } else {
-            //         // If no graphic was clicked, deactivate the Sketch widget and close the popup
-            //         deactivateSketch();
-            //     }
-            // });
+                    if (graphic) {
+                        // If the clicked graphic is different from the active graphic, deactivate the Sketch widget
+                        if (!routeEditSketch.updateGraphics.includes(graphic)) {
+                            deactivateSketch();
+                            mapView.popup.open({
+                                location: event.mapPoint,
+                                features: [graphic]
+                            });
+                        }
+                    } else {
+                        // If clicked outside of any graphic, deactivate the Sketch widget and close the popup
+                        deactivateSketch();
+                    }
+                } else {
+                    // If no graphic was clicked, deactivate the Sketch widget and close the popup
+                    deactivateSketch();
+                }
+            });
         });
 
         function editRouteAttributes(graphic) {
