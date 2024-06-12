@@ -1382,6 +1382,7 @@ require([
         function selectedFeatureForm(attributes) {
             console.log(attributes)
             $("#route-name")[0].value = attributes.route_name;
+            $("#route-name")[0].value = attributes.route_name;
             $("#depart-fac")[0].value = attributes.departing_fac;
             $("#arrive-fac")[0].value = attributes.arriving_fac;
             $("#display-color")[0].value = attributes.display_color;
