@@ -138,4 +138,5 @@ html, body, #view-div, #inset-div {
 
 #edit-form {
   margin: 5px;
+  display: none;
 }
