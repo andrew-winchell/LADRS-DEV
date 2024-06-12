@@ -1684,6 +1684,14 @@ require([
 
         function editRouteAttributes(graphic) {
             let editableGraphic = graphic.clone();
+
+            editableGraphic.symbol = {
+                type: "simple-line",
+                color: "cyan",
+                style: "dash",
+                width: "2px"
+            };
+
             routeEditGraphicLyr.add(editableGraphic);
             
             routeEditSketch.layer = routeEditGraphicLyr;
