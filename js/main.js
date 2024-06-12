@@ -1697,12 +1697,13 @@ require([
         });
 
         function editRouteAttributes(graphic) {
+            mapView.popup.close();
             
             $("#edit-route-name").removeAttr("read-only");
             $("#depart-fac").removeAttr("read-only");
             $("#arrive-fac").removeAttr("read-only");
             $("#display-color").removeAttr("read-only");
-            
+
             let editableGraphic = graphic.clone();
 
             editableGraphic.symbol = {
