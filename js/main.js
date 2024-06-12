@@ -1661,24 +1661,26 @@ require([
 
         // Listen for map view click events
         mapView.on("click", (event) => {
-            mapView.hitTest(event).then((response) => {
-                let results = response.results;
-                console.log(results);
-                if (results.length > 0) {
-                    // Check if the clicked graphic is part of the editable layer
-                    var graphic = results.filter((result) => result.graphic.layer === routeEditGraphicLyr);
-                    console.log(graphic);
+            let opts = {
+                include: [
+                    airportsLyr,
+                    classAirspaceLyr,
+                    fixesLyr,
+                    navaidsLyr,
+                    obstaclesLyr,
+                    vertiportsLyr,
+                    existingRoutesLyr,
+                    uamLyr,
+                    lineGraphicsLyr,
+                    pointGraphicsLyr,
+                    routeBufferLyr
+                ]
+            };
 
-                    if (graphic) {
-                        // If the clicked graphic is different from the active graphic, deactivate the Sketch widget
-                        if (!routeEditSketch.updateGraphics.includes(graphic)) {
-                            deactivateSketch();
-                            mapView.popup.open({
-                                location: event.mapPoint,
-                                features: [graphic]
-                            });
-                        }
-                    }
+            mapView.hitTest(event, opts).then((response) => {
+                let results = response.results;
+                if (results.length > 0) {;
+                    deactivateSketch();
                 }
             });
         });
