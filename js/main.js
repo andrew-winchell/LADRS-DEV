@@ -1380,7 +1380,7 @@ require([
         }
 
         function selectedFeatureForm(attributes) {
-            $("#route-name").val(attributes.route_name);
+            $("#edit-route-name").val(attributes.route_name);
             $("#depart-fac").val(attributes.departing_fac);
             $("#arrive-fac").val(attributes.arriving_fac);
             $("#display-color").val(attributes.display_color);
