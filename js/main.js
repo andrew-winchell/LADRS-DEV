@@ -1689,7 +1689,7 @@ require([
                 type: "simple-line",
                 color: "cyan",
                 style: "dash",
-                width: "2px"
+                width: "4px"
             };
 
             routeEditGraphicLyr.add(editableGraphic);
