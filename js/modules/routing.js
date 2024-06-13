@@ -270,10 +270,10 @@ define([
                     deleteFeatures: deletePoints
                 }
 
-                // uamLyr.applyEdits(edits)
-                //     .then((r) => {
-                //         console.log(r);
-                //     });
+                uamLyr.applyEdits(edits)
+                    .then((r) => {
+                        console.log(r);
+                    });
             });
     }
 
