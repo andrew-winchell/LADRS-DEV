@@ -53,6 +53,10 @@ html, body, #view-div, #inset-div {
   top: 15px;
 }
 
+#confirm-color, #confirm-color-edit {
+  display: none;
+}
+
 #waypoint-list {
   display: none;
   border: 1px solid black;
