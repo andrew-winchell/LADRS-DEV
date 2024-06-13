@@ -203,10 +203,12 @@ define([
                 } else if (r.features.length > points.length) {
                     const difference = Math.abs(r.features.length - points.length);
 
-                    for (let i=r.features-1; i>=r.features.length-difference; i--) {
+                    for (let i=r.features.length-1; i>=r.features.length-difference; i--) {
+                        console.log(r);
                         let p = {
                             objectId: r.features[i].attributes.OBJECTID
                         };
+                        console.log(p);
                         deletePoints.push(p);
                     }
 
