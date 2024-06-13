@@ -1462,7 +1462,8 @@ require([
 
                 let long = cells[1].innerHTML,
                     lat = cells[2].innerHTML,
-                    alt = cells[3].innerHTML;
+                    alt = cells[3].innerHTML
+                    nav = cells[4].innerHTML;
                 
                 let point = new Point({
                     latitude: lat,
@@ -1471,7 +1472,7 @@ require([
                     spatialReference: 4326
                 });
     
-                let coord = [point.x, point.y, point.z];
+                let coord = [point.x, point.y, point.z, nav];
     
                 newVertices.push(coord);
             }
