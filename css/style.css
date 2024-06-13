@@ -131,14 +131,17 @@ html, body, #view-div, #inset-div {
   border: 1px solid black;
 }
 
-#save-edits {
+#button-row {
   display: none;
-  padding: 10px;
+  justify-content: space-between;
+}
+
+#save-edits {
+  margin: 5px;
 }
 
 #cancel-edits {
-  display: none;
-  padding: 10px;
+  margin: 5px;
 }
 
 .esri-elevation-profile__header {
