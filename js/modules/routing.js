@@ -191,6 +191,7 @@ define([
         let query = {
             where: `route_name = '${routeName}'`,
             outFields: ["*"],
+            orderByFields: ["point_seq ASC"]
         }
 
         uamLyr.queryFeatures(query)
@@ -200,10 +201,30 @@ define([
                 if (r.features.length < points.length) {
                     console.log("new points");
                 } else if (r.features.length > points.length) {
+                    const difference = Math.abs(r.feature.length - points.length);
+
+                    for (let i=r.features-1; i>=r.features.length-difference; i--) {
+                        let p = {
+                            objectId: r.features[i].attributes.OBJECTID
+                        };
+                        deletePoints.push(p);
+                    }
+
                     console.log("points deleted");
                 } else if (r.features.length == points.length) {
                     console.log("updates only");
                 }
+
+                let edits = {
+                    addFeatures: addPoints,
+                    updateFeatures: updatePoints,
+                    deleteFeatures: deletePoints
+                }
+
+                uamLyr.applyEdits(edits)
+                    .then((r) => {
+                        console.log(r);
+                    });
             });
     }
 
