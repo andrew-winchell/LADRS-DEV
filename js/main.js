@@ -931,6 +931,7 @@ require([
         $("#create-route").on("click", () => {
             $("#route-toolbar").css("display", "block");
             $("#color-picker-panel").css("display", "grid");
+            $("#confirm-color").css("display", "block");
             multipointVertices = [];
             elevationProfile.input = null;
             $("#waypoint-list").css("display", "none");
@@ -942,6 +943,7 @@ require([
             $("#add-route-vertices")[0].disabled = false;
             userLineColor = $("#color-picker")[0].value;
             $("#color-picker-panel").css("display", "none"); 
+            $("#confirm-color").css("display", "none");
         });
 
         // Start adding route vertices
@@ -1616,6 +1618,16 @@ require([
                     deactivateSketch();
                 }
             });
+        });
+
+        $("#display-color-button").on("click", () => {
+            $("#color-picker-panel").css("display", "grid");
+            $("#confirm-color-edit").css("display", "block");
+        });
+
+        $("#confirm-color-edit").on("click", () => {
+            $("#color-picker-panel").css("display", "none");
+            $("#confirm-color-edit").css("display", "none");
         });
 
         function editRouteAttributes(graphic) {
