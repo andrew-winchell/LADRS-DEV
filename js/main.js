@@ -669,8 +669,7 @@ require([
             multipointVertices = [],
             userLineColor,
             routePoints = [],
-            routeName
-        let objectIdCounter = 1;
+            routeName;
 
         //#endregion
 
@@ -684,7 +683,6 @@ require([
         $("#existing-routes").on("calciteListItemSelect", (e) => {
             routeName = e.target.label;
             oid = parseInt(e.target.value);
-            let routeSelected = e.target.selected;
             let selectedArr = [];
 
             //updateRouteRenderer(oid, routeSelected);
@@ -695,10 +693,6 @@ require([
 
             let wrappedInQuotes = selectedArr.map((routeName) => `'${routeName}'`);
             let itemString = wrappedInQuotes.join(",");
-
-            let checkQuery = {
-                where: `route_name = '${routeName}'`
-            }
             
             createSelectedRoute(routeName);
             
