@@ -182,6 +182,22 @@ define([
             });
     }
 
+    function saveRouteEdits(points) {
+        let addPoints = [];
+        let updatePoints = [];
+        let deletePoints = [];
+        let routeName = $("#route-name")[0].value;
+
+        let query = {
+            where: `route_name = '${routeName}'`
+        }
+
+        uamLyr.queryObjectIds(query)
+            .then((r) => {
+                console.log(r);
+            });
+    }
+
     function populateExistingRoutes() {
         const query = {
             where: "1=1",
