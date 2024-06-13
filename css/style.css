@@ -131,7 +131,7 @@ html, body, #view-div, #inset-div {
   border: 1px solid black;
 }
 
-#save-vertices {
+#save-edits {
   display: none;
   padding: 10px;
 }
