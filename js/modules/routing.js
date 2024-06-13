@@ -189,10 +189,11 @@ define([
         let routeName = $("#edit-route-name")[0].value;
 
         let query = {
-            where: `route_name = '${routeName}'`
+            where: `route_name = '${routeName}'`,
+            outFields: ["*"],
         }
 
-        uamLyr.queryObjectIds(query)
+        uamLyr.queryFeatures(query)
             .then((r) => {
                 console.log(r);
             });
