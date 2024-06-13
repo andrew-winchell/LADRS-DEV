@@ -214,7 +214,7 @@ define([
                     }
 
                     let path = [];
-                    
+
                     for (let p of points) {
                         path.push([p[0], p[1], p[2]]);
                     }
@@ -230,9 +230,9 @@ define([
 
                     for (let i=0; i<points.length; i++) {
                         let point = new Point({
-                            x: point[i][0],
-                            y: point[i][1], 
-                            z: point[i][2],
+                            x: points[i][0],
+                            y: points[i][1], 
+                            z: points[i][2],
                             spatialReference: { wkid:3857 }
                         });        
 
@@ -244,13 +244,13 @@ define([
                                 "departing_fac": depFac,
                                 "arriving_fac": arrFac,
                                 "display_color": displayColor,
-                                "latitude": point[i][1],
-                                "longitude": point[i][0],
-                                "altitude": point[i][2],
-                                "nav_id": point[i][3],
+                                "latitude": points[i][1],
+                                "longitude": points[i][0],
+                                "altitude": points[i][2],
+                                "nav_id": points[i][3],
                                 "distance": distance,
                                 "point_seq": point_seq,
-                                "unique_id": route_name + "_" + point_seq
+                                "unique_id": routeName + "_" + point_seq
                             }
                         });
                         updatePoints.push(pointGraphic);
