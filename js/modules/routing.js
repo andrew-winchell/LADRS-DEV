@@ -231,6 +231,7 @@ define([
         nextTableRow: nextTableRow,
         drawPrelimPath: drawPrelimPath,
         saveNewRoute: saveNewRoute,
-        populateExistingRoutes: populateExistingRoutes
+        populateExistingRoutes: populateExistingRoutes,
+        saveRouteEdits: saveRouteEdits
     }
 })
