@@ -203,7 +203,95 @@ define([
                 console.log(r);
 
                 if (r.features.length < points.length) {
-                    console.log("new points");
+                    for (let i=0; i<r.features.length; i++) {
+                        let path = [];
+    
+                        for (let p of points) {
+                            path.push([p[0], p[1], p[2]]);
+                        }
+                
+                        let polyline = new Polyline({
+                            paths: [path],
+                            hasZ: true,
+                            spatialReference: { wkid: 4326 }
+                        });
+                
+                        // Calculate the distance of the route
+                        let distance = geometryEngine.geodesicLength(polyline, "nautical-miles").toFixed(2);
+    
+                        let point = new Point({
+                            x: points[i][0],
+                            y: points[i][1], 
+                            z: points[i][2],
+                            spatialReference: { wkid: 4326 }
+                        });        
+
+                        let pointGraphic = new Graphic({
+                            geometry: point,
+                            attributes: {
+                                "OBJECTID": r.features[i].attributes.OBJECTID,
+                                "route_name": routeName,
+                                "departing_fac": depFac,
+                                "arriving_fac": arrFac,
+                                "display_color": displayColor,
+                                "latitude": points[i][1],
+                                "longitude": points[i][0],
+                                "altitude": points[i][2] * 3.281,
+                                "nav_id": points[i][3],
+                                "distance": distance,
+                                "point_seq": point_seq,
+                                "unique_id": routeName + "_" + point_seq
+                            }
+                        });
+                        updatePoints.push(pointGraphic);
+
+                        point_seq += 10;
+                    }
+
+                    for (let i=r.features.length; i<points.length; i++) {
+                        let path = [];
+    
+                        for (let p of points) {
+                            path.push([p[0], p[1], p[2]]);
+                        }
+                
+                        let polyline = new Polyline({
+                            paths: [path],
+                            hasZ: true,
+                            spatialReference: { wkid: 4326 }
+                        });
+                
+                        // Calculate the distance of the route
+                        let distance = geometryEngine.geodesicLength(polyline, "nautical-miles").toFixed(2);
+                        
+                        let point = new Point({
+                            x: points[i][0],
+                            y: points[i][1], 
+                            z: points[i][2],
+                            spatialReference: { wkid: 4326 }
+                        });        
+
+                        let pointGraphic = new Graphic({
+                            geometry: point,
+                            attributes: {
+                                "route_name": routeName,
+                                "departing_fac": depFac,
+                                "arriving_fac": arrFac,
+                                "display_color": displayColor,
+                                "latitude": points[i][1],
+                                "longitude": points[i][0],
+                                "altitude": points[i][2] * 3.281,
+                                "nav_id": points[i][3],
+                                "distance": distance,
+                                "point_seq": point_seq,
+                                "unique_id": routeName + "_" + point_seq
+                            }
+                        });
+                        addPoints.push(pointGraphic);
+
+                        point_seq += 10; 
+                    }
+
                 } else if (r.features.length > points.length) {
                     const difference = Math.abs(r.features.length - points.length);
                     for (let i=r.features.length-1; i>=r.features.length-difference; i--) {
