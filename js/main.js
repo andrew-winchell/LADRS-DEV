@@ -1,3 +1,7 @@
+/*******************************************************************************
+ * Copyright (c) 2024. Cobec Consulting Incorporated
+ *******************************************************************************/
+
 require([
     "js/modules/layers.js",
     "js/modules/mapConfiguration.js",

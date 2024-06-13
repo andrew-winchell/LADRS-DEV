@@ -1,3 +1,7 @@
+/*******************************************************************************
+ * Copyright (c) 2024. Cobec Consulting Incorporated
+ *******************************************************************************/
+
 define([
     "esri/rest/support/FeatureSet",
     "esri/layers/FeatureLayer",

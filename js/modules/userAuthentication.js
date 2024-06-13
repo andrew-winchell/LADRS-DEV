@@ -1,3 +1,7 @@
+/*******************************************************************************
+ * Copyright (c) 2024. Cobec Consulting Incorporated
+ *******************************************************************************/
+
 define([
     "esri/identity/OAuthInfo",
     "esri/identity/IdentityManager"
