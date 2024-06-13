@@ -221,6 +221,8 @@ define([
                     deleteFeatures: deletePoints
                 }
 
+                console.log(edits);
+
                 uamLyr.applyEdits(edits)
                     .then((r) => {
                         console.log(r);
