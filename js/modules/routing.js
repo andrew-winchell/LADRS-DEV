@@ -302,6 +302,7 @@ define([
                         updatePoints.push(pointGraphic);
 
                         point_seq += 10;
+                    }
                 }
 
                 let edits = {
