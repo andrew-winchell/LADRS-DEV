@@ -246,7 +246,7 @@ define([
                                 "display_color": displayColor,
                                 "latitude": points[i][1],
                                 "longitude": points[i][0],
-                                "altitude": points[i][2],
+                                "altitude": points[i][2] * 3.281,
                                 "nav_id": points[i][3],
                                 "distance": distance,
                                 "point_seq": point_seq,
