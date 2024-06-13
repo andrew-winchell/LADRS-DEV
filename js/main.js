@@ -1544,7 +1544,7 @@ require([
         });
 
         $("#save-edits").on("click", () => {
-            let routeName = $("#route-name")[0].value;
+            let routeName = $("#edit-route-name")[0].value;
             let depFac = $("#depart-fac")[0].value;
             let arrFac = $("#arrive-fac")[0].value;
             let displayColor = $("#display-color")[0].value;
