@@ -1626,7 +1626,8 @@ require([
         });
 
         $("#confirm-color-edit").on("click", () => {
-            $("#display-color-button").text($("#color-picker").value);
+            console.log($("#color-picker").value)
+            $("#display-color-button").text("test");
             $("#display-color").val($("#color-picker").value);
             $("#color-picker-panel").css("display", "none");
             $("#confirm-color-edit").css("display", "none");
