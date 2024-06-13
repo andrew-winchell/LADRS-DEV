@@ -186,7 +186,7 @@ define([
         let addPoints = [];
         let updatePoints = [];
         let deletePoints = [];
-        let routeName = $("#route-name")[0].value;
+        let routeName = $("#edit-route-name")[0].value;
 
         let query = {
             where: `route_name = '${routeName}'`
