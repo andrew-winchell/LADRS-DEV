@@ -1285,6 +1285,7 @@ require([
             $("#depart-fac").val(attributes.departing_fac);
             $("#arrive-fac").val(attributes.arriving_fac);
             $("#display-color").val(attributes.display_color);
+            $("#display-color-button").innerHTML(attributes.display_color);
         }
 
         function selectedFeatureTable (vertices, navReference) {
@@ -1448,6 +1449,13 @@ require([
 
         $("#cancel-edits").on("click", () => {
             $("#button-row").css("display", "none");
+            
+            $("#display-color-button").attr("disabled");
+            $("#edit-route-name").attr("read-only");
+            $("#depart-fac").attr("read-only");
+            $("#arrive-fac").attr("read-only");
+            $("#display-color").attr("read-only");
+
             deactivateSketch();
         });
 
