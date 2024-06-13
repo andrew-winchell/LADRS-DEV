@@ -418,6 +418,47 @@ define([
         title: "UAM Routes"
     });
 
+    const LARoutesLyr = new FeatureLayer({
+        url: "https://services3.arcgis.com/rKjecbIat1XHvd9J/arcgis/rest/services/TFM_Flight_LAX/FeatureServer/0",
+        title: "LA Routes",
+        renderer: {
+            type: "unique-value",
+            field: "OBJECTID",
+            defaultSymbol: {
+                type: "simple-line",
+                color: "blue",
+                width: 2
+            },
+            uniqueValueInfos: []
+        },
+        popupTemplate: {
+            title: "{route_name}",
+            content: [
+                {
+                    type: "fields",
+                    fieldInfos: [
+                        {
+                            fieldName: "route_name",
+                            label: "Name"
+                        },
+                        {
+                            fieldName: "departing_fac",
+                            label: "Departure Facility"
+                        },
+                        {
+                            fieldName: "arriving_facility",
+                            label: "Arrival Facility"
+                        },
+                        {
+                            fieldName: "route_distance",
+                            label: "Distance"
+                        }
+                    ]
+                }
+            ],
+        },
+    });
+
     const lineGraphicsLyr = new GraphicsLayer({
         title: "Proposed Path",
         graphics: []
@@ -451,7 +492,8 @@ define([
             vertiportsLyr,
             routeBufferLyr,
             existingRoutesLyr,
-            routeEditGraphicLyr
+            routeEditGraphicLyr,
+            LARoutesLyr
         ]
     });
 
@@ -465,7 +507,8 @@ define([
             obstaclesLyr: obstaclesLyr,
             vertiportsLyr: vertiportsLyr,
             existingRoutesLyr: existingRoutesLyr,
-            uamLyr: uamLyr
+            uamLyr: uamLyr,
+            LARoutesLyr: LARoutesLyr
         },
         graphicsLayers: {
             lineGraphicsLyr: lineGraphicsLyr,
