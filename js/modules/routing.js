@@ -213,6 +213,8 @@ define([
                         deletePoints.push(p);
                     }
 
+                    let path = [];
+                    
                     for (let p of points) {
                         path.push([p[0], p[1], p[2]]);
                     }
