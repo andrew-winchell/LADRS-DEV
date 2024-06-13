@@ -233,7 +233,7 @@ define([
                             x: points[i][0],
                             y: points[i][1], 
                             z: points[i][2],
-                            spatialReference: { wkid:3857 }
+                            spatialReference: mapView.spatialReference
                         });        
 
                         let pointGraphic = new Graphic({
@@ -244,8 +244,8 @@ define([
                                 "departing_fac": depFac,
                                 "arriving_fac": arrFac,
                                 "display_color": displayColor,
-                                "latitude": points[i][1],
-                                "longitude": points[i][0],
+                                "latitude": point.latitude,
+                                "longitude": point.longitude,
                                 "altitude": points[i][2] * 3.281,
                                 "nav_id": points[i][3],
                                 "distance": distance,
