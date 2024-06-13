@@ -426,8 +426,8 @@ define([
             field: "OBJECTID",
             defaultSymbol: {
                 type: "simple-line",
-                color: "blue",
-                width: 2
+                color: "light-gray",
+                width: "2px"
             },
             uniqueValueInfos: []
         },
@@ -457,6 +457,7 @@ define([
                 }
             ],
         },
+        visible: false
     });
 
     const lineGraphicsLyr = new GraphicsLayer({
