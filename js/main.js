@@ -1285,7 +1285,7 @@ require([
             $("#depart-fac").val(attributes.departing_fac);
             $("#arrive-fac").val(attributes.arriving_fac);
             $("#display-color").val(attributes.display_color);
-            $("#display-color-button")[0].innerHTML(attributes.display_color);
+            $("#display-color-button").text(attributes.display_color);
         }
 
         function selectedFeatureTable (vertices, navReference) {
