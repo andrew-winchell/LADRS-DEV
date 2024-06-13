@@ -1452,10 +1452,10 @@ require([
         $("#cancel-edits").on("click", () => {
             $("#button-row").css("display", "none");
             
-            $("#display-color-button").attr("disabled");
-            $("#edit-route-name").attr("read-only");
-            $("#depart-fac").attr("read-only");
-            $("#arrive-fac").attr("read-only");
+            $("#display-color-button").attr("disabled", true);
+            $("#edit-route-name").attr("read-only", true);
+            $("#depart-fac").attr("read-only", true);
+            $("#arrive-fac").attr("read-only", true);
 
             deactivateSketch();
         });
