@@ -196,6 +196,14 @@ define([
         uamLyr.queryFeatures(query)
             .then((r) => {
                 console.log(r);
+
+                if (r.features.length < points.length) {
+                    console.log("new points");
+                } else if (r.features.length > points.length) {
+                    console.log("points deleted");
+                } else if (r.features.length == points.length) {
+                    console.log("updates only");
+                }
             });
     }
 
