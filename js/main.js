@@ -1447,6 +1447,7 @@ require([
         });
 
         $("#cancel-edits").on("click", () => {
+            $("#button-row").css("display", "none");
             deactivateSketch();
         });
 
