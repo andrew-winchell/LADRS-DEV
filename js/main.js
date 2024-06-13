@@ -1446,6 +1446,10 @@ require([
             }
         });
 
+        $("#cancel-edits").on("click", () => {
+            deactivateSketch();
+        });
+
         $("#save-edits").on("click", () => {
             let routeName = $("#edit-route-name")[0].value;
             let depFac = $("#depart-fac")[0].value;
@@ -1576,7 +1580,6 @@ require([
 
         function deactivateSketch() {
             routeEditGraphicLyr.removeAll();
-            console.log("deactivate")
             routeEditSketch.layer = [];
             mapView.popup.close();
         }
