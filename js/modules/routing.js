@@ -100,7 +100,7 @@ define([
                 x: p[0],
                 y: p[1],
                 z: p[2],
-                spatialReference: mapView.spatialReference
+                spatialReference: { wkid: 3857 }
             });          
 
             let pointGraphic = new Graphic({
@@ -187,6 +187,10 @@ define([
         let updatePoints = [];
         let deletePoints = [];
         let routeName = $("#edit-route-name")[0].value;
+        let depFac = $("#depart-fac")[0].value;
+        let arrFac = $("#arrive-fac")[0].value;
+        let displayColor = $("#display-color")[0].value;
+        let point_seq = 10;
 
         let query = {
             where: `route_name = '${routeName}'`,
@@ -202,17 +206,55 @@ define([
                     console.log("new points");
                 } else if (r.features.length > points.length) {
                     const difference = Math.abs(r.features.length - points.length);
-
                     for (let i=r.features.length-1; i>=r.features.length-difference; i--) {
-                        console.log(r);
                         let p = {
                             objectId: r.features[i].attributes.OBJECTID
                         };
-                        console.log(p);
                         deletePoints.push(p);
                     }
 
-                    console.log("points deleted");
+                    for (let p of points) {
+                        path.push([p[0], p[1], p[2]]);
+                    }
+            
+                    let polyline = new Polyline({
+                        paths: [path],
+                        hasZ: true,
+                        spatialReference: mapView.spatialReference
+                    });
+            
+                    // Calculate the distance of the route
+                    let distance = geometryEngine.geodesicLength(polyline, "nautical-miles").toFixed(2);
+
+                    for (let i=0; i<points.length; i++) {
+                        let point = new Point({
+                            x: point[i][0],
+                            y: point[i][1], 
+                            z: point[i][2],
+                            spatialReference: { wkid:3857 }
+                        });        
+
+                        let pointGraphic = new Graphic({
+                            geometry: point,
+                            attributes: {
+                                "OBJECTID": r.features[i].attributes.OBJECTID,
+                                "route_name": routeName,
+                                "departing_fac": depFac,
+                                "arriving_fac": arrFac,
+                                "display_color": displayColor,
+                                "latitude": p[1],
+                                "longitude": p[0],
+                                "altitude": p[2],
+                                "nav_id": p[3],
+                                "distance": distance,
+                                "point_seq": point_seq,
+                                "unique_id": route_name + "_" + point_seq
+                            }
+                        });
+                        updatePoints.push(pointGraphic);
+
+                        point_seq += 10;
+                    }
                 } else if (r.features.length == points.length) {
                     console.log("updates only");
                 }
