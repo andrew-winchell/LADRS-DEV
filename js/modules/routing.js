@@ -234,7 +234,7 @@ define([
                             x: points[i][0],
                             y: points[i][1], 
                             z: points[i][2],
-                            spatialReference: mapView.spatialReference
+                            spatialReference: { wkid: 4326 }
                         });        
 
                         console.log(point)
@@ -246,8 +246,8 @@ define([
                                 "departing_fac": depFac,
                                 "arriving_fac": arrFac,
                                 "display_color": displayColor,
-                                "latitude": point.latitude,
-                                "longitude": point.longitude,
+                                "latitude": point.y,
+                                "longitude": point.x,
                                 "altitude": points[i][2] * 3.281,
                                 "nav_id": points[i][3],
                                 "distance": distance,
