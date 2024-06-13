@@ -136,6 +136,11 @@ html, body, #view-div, #inset-div {
   padding: 10px;
 }
 
+#cancel-edits {
+  display: none;
+  padding: 10px;
+}
+
 .esri-elevation-profile__header {
   display: none;
 }
