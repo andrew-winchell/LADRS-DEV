@@ -426,7 +426,7 @@ define([
             field: "OBJECTID",
             defaultSymbol: {
                 type: "simple-line",
-                color: "light-gray",
+                color: "gray",
                 width: "2px"
             },
             uniqueValueInfos: []
