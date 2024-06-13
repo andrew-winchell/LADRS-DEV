@@ -222,7 +222,7 @@ define([
                     let polyline = new Polyline({
                         paths: [path],
                         hasZ: true,
-                        spatialReference: mapView.spatialReference
+                        spatialReference: { wkid: 3857 }
                     });
             
                     // Calculate the distance of the route
