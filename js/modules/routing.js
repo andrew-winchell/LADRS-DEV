@@ -237,6 +237,7 @@ define([
                             spatialReference: mapView.spatialReference
                         });        
 
+                        console.log(point)
                         let pointGraphic = new Graphic({
                             geometry: point,
                             attributes: {
