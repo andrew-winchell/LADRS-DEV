@@ -1352,8 +1352,7 @@ require([
             "trigger-action",
             (e) => {
                 if (e.action.id === "edit-attributes") {
-                    $("#save-edits").css("display", "block");
-                    $("#cancel-edits").css("display", "block");
+                    $("#button-row").css("display", "flex");
                     editRouteAttributes(mapView.popup.selectedFeature);
                 }
             }
@@ -1674,8 +1673,7 @@ require([
             "trigger-action",
             (e) => {
                 if (e.action.id === "edit-attributes") {
-                    $("#save-edits").css("display", "block");
-                    $("#cancel-edits").css("display", "block");
+                    $("#button-row").css("display", "flex");
                     
                     editRouteAttributes3d();
                 }
@@ -1764,8 +1762,7 @@ require([
                             shouldFocus: true
                         }
                     );
-                    $("#save-edits").css("display", "none");
-                    $("#cancel-edits").css("display", "none");
+                    $("#button-row").css("display", "none");
                 }
             );
         }
