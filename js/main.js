@@ -1449,7 +1449,7 @@ require([
             "trigger-action",
             (e) => {
                 if (e.action.id === "edit-attributes") {
-                    $("#save-vertices").css("display", "block");
+                    $("#save-edits").css("display", "block");
                     editRouteAttributes(mapView.popup.selectedFeature);
                 }
             }
@@ -1543,7 +1543,7 @@ require([
             }
         });
 
-        $("#save-vertices").on("click", () => {
+        $("#save-edits").on("click", () => {
             let table = document.getElementById("waypoint-table"),
                 rows = table.getElementsByTagName("tr"),
                 newVertices = [],
@@ -1580,6 +1580,8 @@ require([
                     "OBJECTID": oid
                 }
             });
+
+            console.log(polylineGraphic);
 
             let rDistance = geometryEngine.geodesicLength(polylineGraphic.geometry, "nautical-miles");
     
@@ -1747,7 +1749,7 @@ require([
             //                 shouldFocus: true
             //             }
             //         );
-            //         $("#save-vertices").css("display", "none");
+            //         $("#save-edits").css("display", "none");
             //     }
             // );
 
@@ -1760,7 +1762,7 @@ require([
             "trigger-action",
             (e) => {
                 if (e.action.id === "edit-attributes") {
-                    $("#save-vertices").css("display", "block");
+                    $("#save-edits").css("display", "block");
                     
                     editRouteAttributes3d();
                 }
@@ -1849,7 +1851,7 @@ require([
                             shouldFocus: true
                         }
                     );
-                    $("#save-vertices").css("display", "none");
+                    $("#save-edits").css("display", "none");
                 }
             );
         }
