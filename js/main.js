@@ -1284,7 +1284,7 @@ require([
             $("#edit-route-name").val(attributes.route_name);
             $("#depart-fac").val(attributes.departing_fac);
             $("#arrive-fac").val(attributes.arriving_fac);
-            $("#display-color").val(attributes.display_color);
+            $("#color-picker").val(attributes.display_color);
             $("#display-color-button").text(attributes.display_color);
         }
 
@@ -1454,7 +1454,6 @@ require([
             $("#edit-route-name").attr("read-only");
             $("#depart-fac").attr("read-only");
             $("#arrive-fac").attr("read-only");
-            $("#display-color").attr("read-only");
 
             deactivateSketch();
         });
@@ -1463,7 +1462,7 @@ require([
             let routeName = $("#edit-route-name")[0].value;
             let depFac = $("#depart-fac")[0].value;
             let arrFac = $("#arrive-fac")[0].value;
-            let displayColor = $("#display-color")[0].value;
+            let displayColor = $("#color-picker")[0].value;
 
             let table = document.getElementById("waypoint-table"),
                 rows = table.getElementsByTagName("tr"),
@@ -1626,7 +1625,6 @@ require([
             $("#edit-route-name").removeAttr("read-only");
             $("#depart-fac").removeAttr("read-only");
             $("#arrive-fac").removeAttr("read-only");
-            $("#display-color").removeAttr("read-only");
 
             let editableGraphic = graphic.clone();
 
