@@ -229,6 +229,7 @@ define([
                     let distance = geometryEngine.geodesicLength(polyline, "nautical-miles").toFixed(2);
 
                     for (let i=0; i<points.length; i++) {
+                        console.log(points[i]);
                         let point = new Point({
                             x: points[i][0],
                             y: points[i][1], 
@@ -267,12 +268,10 @@ define([
                     deleteFeatures: deletePoints
                 }
 
-                console.log(edits);
-
-                uamLyr.applyEdits(edits)
-                    .then((r) => {
-                        console.log(r);
-                    });
+                // uamLyr.applyEdits(edits)
+                //     .then((r) => {
+                //         console.log(r);
+                //     });
             });
     }
 
