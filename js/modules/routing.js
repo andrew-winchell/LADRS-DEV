@@ -201,7 +201,7 @@ define([
                 if (r.features.length < points.length) {
                     console.log("new points");
                 } else if (r.features.length > points.length) {
-                    const difference = Math.abs(r.feature.length - points.length);
+                    const difference = Math.abs(r.features.length - points.length);
 
                     for (let i=r.features-1; i>=r.features.length-difference; i--) {
                         let p = {
