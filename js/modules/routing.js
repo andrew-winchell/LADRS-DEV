@@ -255,6 +255,7 @@ define([
                                 "unique_id": routeName + "_" + point_seq
                             }
                         });
+                        console.log(pointGraphic);
                         updatePoints.push(pointGraphic);
 
                         point_seq += 10;
