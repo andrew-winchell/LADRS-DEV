@@ -1461,11 +1461,6 @@ require([
         });
 
         $("#save-edits").on("click", () => {
-            let routeName = $("#edit-route-name")[0].value;
-            let depFac = $("#depart-fac")[0].value;
-            let arrFac = $("#arrive-fac")[0].value;
-            let displayColor = $("#color-picker")[0].value;
-
             let table = document.getElementById("waypoint-table"),
                 rows = table.getElementsByTagName("tr"),
                 newVertices = [],
@@ -1492,71 +1487,6 @@ require([
             }
 
             routing.saveRouteEdits(newVertices);
-
-            // let polyline = {
-            //     type: "polyline",
-            //     paths: newVertices,
-            //     hasZ: true
-            // };
-    
-            // let polylineGraphic = new Graphic({
-            //     geometry: polyline,
-            //     attributes: {
-            //         "OBJECTID": oid
-            //     }
-            // });
-
-            // console.log(polylineGraphic);
-
-            // let rDistance = geometryEngine.geodesicLength(polylineGraphic.geometry, "nautical-miles");
-    
-            // polylineGraphic.attributes["route_distance"] = rDistance;
-    
-            // const edits = {
-            //     updateFeatures: [polylineGraphic]
-            // };
-            // mapView.graphics.add(polylineGraphic);
-    
-            // existingRoutesLyr
-            //     .applyEdits(edits)
-            //     .then(() => { 
-            //         drawPath(selectedFeature.geometry.paths);
-    
-            //         const query = {
-            //             where: "OBJECTID = " + oid,
-            //             outFields: ["*"],
-            //             returnGeometry: true,
-            //             returnZ: true
-            //         };
-        
-            //         existingRoutesLyr.queryFeatures(query)
-            //             .then((r) => {
-            //                 selectedFeature = r.features[0];
-            //                 mapView
-            //                     .goTo(selectedFeature.geometry.extent.expand(2))
-            //                     .then(() => {
-            //                         $("#waypoint-list").css("display", "block");
-            //                         selectedFeatureTable(selectedFeature.geometry.paths);
-            //                         selectedFeatureProfile(selectedFeature.geometry.paths);
-            //                         mapView.popup.dockEnabled = true;
-            //                         mapView.popup.dockOptions = {
-            //                             position: "bottom-right",
-            //                             buttonEnabled: false
-            //                         };
-            //                         mapView.popup.open({
-            //                             features: [selectedFeature]
-            //                         });
-                                    
-            //                         editor.viewModel.cancelWorkflow();
-            //                         mapView.ui.remove(editor);
-            //                     })
-            //                     .catch((error) => {
-            //                         if (error.name != "AbortError") {
-            //                             console.log(error);
-            //                         }
-            //                     });
-            //             });
-            //     });
         });
 
         let routeEditSketch = new Sketch({
