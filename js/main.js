@@ -1566,10 +1566,10 @@ require([
 
         routeEditSketch.on("update", (e) => {
             if (e.state === 'active') {
-                //console.log(event.graphics);
+                elevationProfile.input = e.graphics[0];
                 selectedFeatureTable(e.graphics[0].geometry.paths[0], e.graphics[0].attributes.navReference);
             } else if (e.state === 'complete') {
-                //console.log(event.graphics[0]);
+                elevationProfile.input = e.graphics[0];
                 selectedFeatureTable(e.graphics[0].geometry.paths[0], e.graphics[0].attributes.navReference);
             }
         });
