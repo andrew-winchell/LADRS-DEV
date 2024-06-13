@@ -1462,7 +1462,7 @@ require([
 
                 let long = cells[1].innerHTML,
                     lat = cells[2].innerHTML,
-                    alt = cells[3].innerHTML
+                    alt = cells[3].innerHTML,
                     nav = cells[4].innerHTML;
                 
                 let point = new Point({
